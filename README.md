@@ -23,6 +23,8 @@ This is an experimental draft, published for review. [Annex D](specification/ANN
 
 [Public draft 2 at `858bae6`](https://github.com/Protabyte/Specification-for-Autonomous-Systems/tree/858bae646a8e144967701f936f91577b6096cd83) is the publication snapshot. Its `MANIFEST.sha256` has SHA-256 digest `d19cca0102bc2601c5be89cd6f999a96e9719bd0170a3ce6518e32a263f95e80`. This later revision adds CLI instructions and updates the inventory and manifest.
 
+The [public draft 1 prerelease](https://github.com/Protabyte/Specification-for-Autonomous-Systems/releases/tag/public-draft-1) contains the exact snapshot that Protabyte CLI 0.1.0rc1 requires for validation and inspection. [Download and verify the archive](#download-and-verify-public-draft-1).
+
 ## Changes since public draft 1
 
 Annex B.1 makes the timing and sequence of events explicit in B1, B9 and D2. Five illustrative results now include the combined reason `nothing-judged` required by AS-D-7. The [developer guide](guide/DEVELOPER-GUIDE.md) works through verdict combinations and distinguishes a recorded run from the result of testing it. The requirements, rule identifiers and schema validation constraints are unchanged.
@@ -35,9 +37,32 @@ The [Protabyte CLI 0.1.0rc1 prerelease](https://github.com/Protabyte/Protabyte-C
 - `spec validate` checks the structure of a JSON record against one of the seven schemas.
 - `spec inspect` validates a specification record, then shows its clauses, observation points, assumptions, exclusions, effects and resolution points.
 
-For `spec validate` and `spec inspect`, export [public draft 1 at `796b977`](https://github.com/Protabyte/Specification-for-Autonomous-Systems/tree/796b977cbb2a98748a2205a909eee4e9adcaa6d9). Both commands require that exact manifest. The Draft 2 manifest and the manifest on `main` differ from the one those commands require.
+For `spec validate` and `spec inspect`, use the extracted archive or export [public draft 1 at `796b977`](https://github.com/Protabyte/Specification-for-Autonomous-Systems/tree/796b977cbb2a98748a2205a909eee4e9adcaa6d9). Both commands require that exact manifest. The Draft 2 manifest and the manifest on `main` differ from the one those commands require.
 
 In the [greeting walkthrough](https://github.com/Protabyte/Protabyte-CLI/blob/0.1.0rc1/README.md#try-it-with-a-greeting), the CLI can show the clause that requires a program to print `Hello`. It does not run the program, judge evidence or assess conformance.
+
+### Download and verify public draft 1
+
+Save the [source archive](https://github.com/Protabyte/Specification-for-Autonomous-Systems/releases/download/public-draft-1/Protabyte-Specification-0.1-public-draft-1.tar.gz) and [SHA-256 checksum](https://github.com/Protabyte/Specification-for-Autonomous-Systems/releases/download/public-draft-1/Protabyte-Specification-0.1-public-draft-1.tar.gz.sha256) in the same empty directory, or run these commands there. The checksum covers only the named prerelease archive. GitHub’s automatic “Source code” downloads have different checksums.
+
+```sh
+base=https://github.com/Protabyte/Specification-for-Autonomous-Systems/releases/download/public-draft-1
+curl -fLO "$base/Protabyte-Specification-0.1-public-draft-1.tar.gz" &&
+  curl -fLO "$base/Protabyte-Specification-0.1-public-draft-1.tar.gz.sha256"
+```
+
+The expected archive SHA-256 is `8e0e445a523f564e47902640d27f67f29813430836560811b0286fab0b0c83b7`.
+
+From the directory containing both files, check the archive before extracting it, then verify the contents against the included manifest.
+
+```sh
+shasum -a 256 -c Protabyte-Specification-0.1-public-draft-1.tar.gz.sha256 &&
+  tar -xzf Protabyte-Specification-0.1-public-draft-1.tar.gz &&
+  cd Protabyte-Specification-0.1-public-draft-1 &&
+  shasum -a 256 -c MANIFEST.sha256
+```
+
+Expect `OK` for the archive and all 217 files listed in `MANIFEST.sha256`. If any check fails, stop and download both files again into a fresh directory.
 
 ## Documents
 
