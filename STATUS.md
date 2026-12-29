@@ -14,7 +14,7 @@ The publication status of the [specification](specification/SPECIFICATION.md), w
 | Stability | Rule identifiers are never reused or renumbered. Text and schemas may change in a later draft |
 | Evidence | None for any rule (section 2) |
 | Review | By the publisher and by AI systems working for it. None from outside (section 5) |
-| Software | The [CLI prerelease](https://github.com/Protabyte/Protabyte-CLI/releases/tag/0.1.0rc1) is published separately. Its schema commands require the original public draft 1 export. See [README.md](README.md) for the pinned revisions. |
+| Software | The [CLI prerelease](https://github.com/Protabyte/Protabyte-CLI/releases/tag/0.1.0rc2) is published separately. Its schema commands require public draft 2 with 0.1.0rc2 and public draft 1 with 0.1.0rc1. See [README.md](README.md) for both snapshots. |
 | Conformance | No suite is qualified and no assessor is named. The claim level `independently qualified` cannot be reached under version 0.1 (AS-U-14(a)4) |
 
 ## 2. What holds for the rules today

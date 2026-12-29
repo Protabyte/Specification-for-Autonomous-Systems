@@ -55,15 +55,20 @@ Annex B.1 makes the timing and sequence of events explicit in B1, B9 and D2. Fiv
 
 ## Checking a draft and its records
 
-The [Protabyte CLI 0.1.0rc1 prerelease](https://github.com/Protabyte/Protabyte-CLI/releases/tag/0.1.0rc1) reads local files and returns JSON. Its commands work offline and leave the files unchanged.
+The [Protabyte CLI 0.1.0rc2 prerelease](https://github.com/Protabyte/Protabyte-CLI/releases/tag/0.1.0rc2) reads local files and returns JSON. Its commands work offline and leave the files unchanged.
 
 - `draft check` compares an export with `MANIFEST.sha256` and reports missing, extra or changed files. Supply `--expected-manifest-sha256` to check the manifest itself against a known digest.
 - `spec validate` checks the structure of a JSON record against one of the seven schemas.
 - `spec inspect` validates a specification record, then shows its clauses, observation points, assumptions, exclusions, effects and resolution points.
 
-For `spec validate` and `spec inspect`, use the [extracted Draft 1 archive](#download-and-verify-public-draft-1) or export [public draft 1 at `796b977`](https://github.com/Protabyte/Specification-for-Autonomous-Systems/tree/796b977cbb2a98748a2205a909eee4e9adcaa6d9). Both commands require that exact manifest. The Draft 2 manifest and the manifest on `main` differ from the one those commands require.
+For `spec validate` and `spec inspect`, match the CLI to the publication snapshot. Each version requires its exact manifest. An export of `main` has a different manifest.
 
-In the [greeting walkthrough](https://github.com/Protabyte/Protabyte-CLI/blob/0.1.0rc1/README.md#try-it-with-a-greeting), the CLI can show the clause that requires a program to print `Hello`. It does not run the program, judge evidence or assess conformance.
+| CLI | Required specification |
+|---|---|
+| [0.1.0rc2](https://github.com/Protabyte/Protabyte-CLI/releases/tag/0.1.0rc2) | [Public draft 2](#download-and-verify-public-draft-2) at `858bae6` |
+| [0.1.0rc1](https://github.com/Protabyte/Protabyte-CLI/releases/tag/0.1.0rc1) | [Public draft 1](#download-and-verify-public-draft-1) at `796b977` |
+
+In the [greeting walkthrough](https://github.com/Protabyte/Protabyte-CLI/blob/0.1.0rc2/README.md#try-it-with-a-greeting), the CLI can show the clause that requires a program to print `Hello`. It does not run the program, judge evidence or assess conformance.
 
 ### Download and verify public draft 1
 
