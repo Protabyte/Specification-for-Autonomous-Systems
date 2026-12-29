@@ -1,6 +1,6 @@
 # Developer guide
 
-**Document:** PS-AS developer guide · **Version:** 0.1, public draft 1 · **Class:** Informative · **Date:** December 2026
+**Document:** PS-AS developer guide · **Version:** 0.1, public draft 2 · **Class:** Informative · **Date:** December 2026
 
 Where an implementer starts. This guide adds no requirement. Every statement in it points to the rule that makes it, and where it differs from the [specification](../specification/SPECIFICATION.md), the specification governs. No software is published with this draft: the guide describes records and checks, and you bring the tools.
 
@@ -87,6 +87,31 @@ Follow the invented capability `example.priority`, which scores one item of work
 
 **Adapters.** The adapter that connects the test tool to your implementation must exercise the real subject and must not hold expected answers, reimplement the subject or filter what it observes (AS-D-4(c)). Every binding uses the same case file, unchanged (AS-D-1(b)).
 
+### Combining verdicts under AS-D-6 and AS-D-7
+
+Keep the subject and execution fixed. Within a case, combine only the parts that belong to that case. Apply the order `fail`, `unverified`, `inconclusive`, `pass` to the verdicts that enter each combination. Keep every applicable reason for the winning verdict. Count each clause under its own verdict, including `not-applicable`.
+
+| Level | Example | Outcome |
+|---|---|---|
+| Trials of one case | One passes and a required second trial is missing | `unverified` with `not-run` |
+| Cases of one clause | One fails and one is unverified | `fail` |
+| Cases of one clause | All are `not-applicable` | The clause is `not-applicable` |
+| Part in a case | Complete records show that the occasion never arose | No verdict for that part in this case |
+| Part in a vector | A missing record prevents knowing whether the occasion arose for a named part | `unverified` with `unreadable-record` |
+| Observable part in scope | No case names it, or all cases naming it show no occasion | `unverified` with `no-case` |
+| Partial scope | The suite omits an observable part | Report the named parts and the limitation. Give no verdict for the whole clause. |
+
+At suite level, a mandatory clause counts as judged only for `pass`, `fail` or `inconclusive`. Check for failure before applying the nothing-judged rule.
+
+| Mandatory clauses | Other clauses | Combined result |
+|---|---|---|
+| `not-applicable` | `fail` | `fail`. Record that no mandatory clause was judged. |
+| `not-applicable` | `pass` | `unverified` with `nothing-judged` |
+| `unverified` (`no-case`) | None | `unverified` with both `no-case` and `nothing-judged` |
+| `inconclusive` | `pass` | `inconclusive` |
+| `pass` | `unverified` (`not-run`) | `unverified` with `not-run` |
+| `pass` | `not-applicable` | `pass` |
+
 ## 5. Part 3 on one recorded run
 
 The nineteen numbered run events in [`schemas/examples/`](../schemas/README.md), from `run-event.valid-00-run-started.json` to `run-event.valid-18-suspended.json`, are the record of one run for the invented specification `example.fulfilment`. They belong to the one linked set among the examples: [suite.valid-governed-run.json](../schemas/examples/suite.valid-governed-run.json) names the specification and one case by digest, and that case names the events, three requests and two fixtures by digest.
@@ -112,6 +137,18 @@ The nineteen numbered run events in [`schemas/examples/`](../schemas/README.md),
 | None | AS-GR-4(a), AS-GR-5(c), FU-2 and every rule not named here | The records do not show every part of the first two, and the case does not exercise the others |
 
 So these files do not show that a response was stale, that a response met the four tests, or that a grant was current or had lapsed. They show events that say so, and how a judging tool is expected to treat such statements. That no shipment took place is read from the shipping log, and never from the absence of an event in the run record (AS-GR-12(b)). No judging tool is published with this draft. [STATUS.md](../STATUS.md), section 3.3, reports what one experiment with a recorded run found, including what it did not notice.
+
+**From the vector to the result.** Start with the [fulfilment specification](../schemas/examples/specification.valid-governed-run.json). Follow the suite to case FU-V1 and compare events 11 to 18 with the shipping log. The run records acceptance and resumption, then suspends work again before shipping. The log supports the absence of a shipment during the recorded interval. The missing grants prevent a reader from independently checking the recorded grant decisions.
+
+Now open the [illustrative result](../schemas/examples/result.valid-about-a-run.json). It names the same specification and suite. FU-V1 tests a judging tool on nineteen recorded events. The illustrative result instead names a fulfilment system as its subject. It shows the reporting format for a suite that has not run. It cannot establish how the tool judged FU-V1. The case's expected answers above cannot be copied into the result as observations.
+
+| Entry | Verdict | Reasons |
+|---|---|---|
+| FU-1 | `unverified` | `not-run`, `not-reviewed`, `control-not-run` |
+| FU-2 | `unverified` | `no-case` |
+| Suite | `unverified` | All four reasons above plus `nothing-judged` |
+
+The count is two unverified clauses and zero in every other category. AS-D-7 adds a reason to the combined result without adding a clause. To obtain new evidence, supply a case for FU-2, review the answers and execute the cases and controls. Preserve the original result separately.
 
 If you build a system that acts without asking, the shortest statement of part 3 is this:
 

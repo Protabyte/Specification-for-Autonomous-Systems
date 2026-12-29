@@ -1,6 +1,6 @@
 # Scope and limitations
 
-**Document:** PS-AS scope · **Version:** 0.1, public draft 1 · **Class:** Informative · **Date:** December 2026
+**Document:** PS-AS scope · **Version:** 0.1, public draft 2 · **Class:** Informative · **Date:** December 2026
 
 What version 0.1 of the [specification](specification/SPECIFICATION.md) covers, what it leaves to others, what is reserved for later versions, and the known limits of this draft. Where this page and the specification differ, the specification governs.
 
@@ -107,7 +107,7 @@ The vocabulary of the reserved profiles is not part of this draft. The [terminol
 **Annexes**
 
 - The statements of annex A about what existing tools provide come from general knowledge. None was confirmed against the documentation of a product, and no carrier was configured or run.
-- The scenarios of annex B.1 are one sentence each. They are seeds for scenarios and not vectors.
+- The short scenarios of annex B.1 illustrate conditions to test. They do not supply complete vectors.
 
 ## 5. Standards this specification relies on
 

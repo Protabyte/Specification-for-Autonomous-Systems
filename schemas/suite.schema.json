@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:protabyte:specification:release:0.1:schema:suite",
   "title": "Suite",
-  "description": "Version 0.1, public draft 1. Implements AS-U-12 (the six lists of the verification strategy), AS-U-4(a), (b), AS-U-7(a), AS-D-1(c), AS-D-2, AS-D-3, AS-D-5(c) and AS-D-9. It has no status member (AS-U-5(d)).",
+  "description": "Version 0.1, public draft 2. Implements AS-U-12 (the six lists of the verification strategy), AS-U-4(a), (b), AS-U-7(a), AS-D-1(c), AS-D-2, AS-D-3, AS-D-5(c) and AS-D-9. It has no status member (AS-U-5(d)).",
   "type": "object",
   "additionalProperties": false,
   "required": [

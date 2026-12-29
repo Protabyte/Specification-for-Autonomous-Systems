@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:protabyte:specification:release:0.1:schema:specification",
   "title": "Specification",
-  "description": "Version 0.1, public draft 1. Implements AS-U-1, AS-U-3, AS-U-6(b), AS-D-4(a), AS-D-10(c), AS-GR-1, AS-GR-5(a), (c), (e), (f), (i) and AS-GR-14(b). It has no status member (AS-U-5(d)) and names no performer (AS-U-2(b)).",
+  "description": "Version 0.1, public draft 2. Implements AS-U-1, AS-U-3, AS-U-6(b), AS-D-4(a), AS-D-10(c), AS-GR-1, AS-GR-5(a), (c), (e), (f), (i) and AS-GR-14(b). It has no status member (AS-U-5(d)) and names no performer (AS-U-2(b)).",
   "type": "object",
   "additionalProperties": false,
   "required": [

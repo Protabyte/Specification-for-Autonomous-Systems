@@ -1,6 +1,6 @@
 # Protabyte — Specification for Autonomous Systems
 
-**Version 0.1 · Public draft 1 · Experimental · December 2026**
+**Version 0.1 · Public draft 2 · Experimental · December 2026**
 
 An implementation-independent specification for systems that act without asking, within limits that someone else set, and that stop and ask when they reach those limits. It states what such a system must record and must not do, and which records a judgement of it rests on. It does not say how to build such a system.
 
@@ -12,24 +12,16 @@ An implementation-independent specification for systems that act without asking,
 
 ## Status
 
-This is an experimental draft, published for review.
+This is an experimental draft, published for review. [Annex D](specification/ANNEXES.md#annex-d-hypotheses-and-experiments) lists the six experiments, what would count against each hypothesis and how the draft would change in response.
 
 - **No rule has supporting evidence.** Every rule is `unverified`, in the sense the specification gives that word. [STATUS.md](STATUS.md) reports the experiments made so far, including those with a negative result.
 - **It is not a certification** and not a conformance programme. It does not state that any system is autonomous, safe, secure, compliant or fit for a purpose, and it forbids claims that say so (AS-U-14).
-- **Software is published separately.** The schemas describe records. No verifier, recorder or policy evaluator is part of this draft.
+- **No software is published with it.** The schemas describe records. No verifier, recorder or policy evaluator is part of this draft.
 - **It may change.** Rule identifiers are never reused or renumbered. No other compatibility between drafts is promised.
 
-## Checking a draft and its records
+## Changes since public draft 1
 
-The [Protabyte CLI 0.1.0rc1 prerelease](https://github.com/Protabyte/Protabyte-CLI/releases/tag/0.1.0rc1) reads local files and returns JSON. Its commands work offline and leave the files unchanged.
-
-- `draft check` compares an export with `MANIFEST.sha256` and reports missing, extra or changed files. Supply `--expected-manifest-sha256` to check the manifest itself against a known digest.
-- `spec validate` checks the structure of a JSON record against one of the seven schemas.
-- `spec inspect` validates a specification record, then shows its clauses, observation points, assumptions, exclusions, effects and resolution points.
-
-For `spec validate` and `spec inspect`, export [public draft 1 at `796b977`](https://github.com/Protabyte/Specification-for-Autonomous-Systems/tree/796b977cbb2a98748a2205a909eee4e9adcaa6d9). Both commands require that exact manifest. The README has changed since publication, so an export of `main` has a different manifest.
-
-In the [greeting walkthrough](https://github.com/Protabyte/Protabyte-CLI/blob/0.1.0rc1/README.md#try-it-with-a-greeting), the CLI can show the clause that requires a program to print `Hello`. It does not run the program, judge evidence or assess conformance.
+Annex B.1 makes the timing and sequence of events explicit in B1, B9 and D2. Five illustrative results now include the combined reason `nothing-judged` required by AS-D-7. The [developer guide](guide/DEVELOPER-GUIDE.md) works through verdict combinations and distinguishes a recorded run from the result of testing it. The requirements, rule identifiers and schema validation constraints are unchanged.
 
 ## Documents
 
@@ -44,7 +36,7 @@ In the [greeting walkthrough](https://github.com/Protabyte/Protabyte-CLI/blob/0.
 | [guide/DEVELOPER-GUIDE.md](guide/DEVELOPER-GUIDE.md) | Informative | Where an implementer starts, with the example records |
 | [SCOPE-AND-LIMITATIONS.md](SCOPE-AND-LIMITATIONS.md) | Informative | Scope, exclusions, reserved functionality and known limits |
 | [STATUS.md](STATUS.md) | Informative | Publication status and experimental results |
-| [INVENTORY.md](INVENTORY.md), [MANIFEST.sha256](MANIFEST.sha256) | Record | Files in this repository revision and their SHA-256 digests |
+| [INVENTORY.md](INVENTORY.md), [MANIFEST.sha256](MANIFEST.sha256) | Record | Every file of this draft, and its SHA-256 digest |
 | [LICENSE.md](LICENSE.md), [NOTICE.md](NOTICE.md), [CONTRIBUTING.md](CONTRIBUTING.md) | Notice | Licence, attribution and authorship, and how to comment |
 
 Where a schema and a rule disagree, the rule governs and the schema has a defect. Where an informative document and a normative one disagree, the normative one governs.
@@ -57,13 +49,13 @@ Where a schema and a rule disagree, the rule governs and the schema has a defect
 
 ## Checking this copy
 
-[MANIFEST.sha256](MANIFEST.sha256) lists the SHA-256 digest of every other file in this revision. Run the check from the exported directory.
+[MANIFEST.sha256](MANIFEST.sha256) lists the SHA-256 digest of every other file of this draft. From the folder that holds it:
 
 ```
 shasum -a 256 -c MANIFEST.sha256
 ```
 
-An export matches this revision if every line reports `OK` and the directory contains no extra files. The CLI’s `draft check` tests both conditions.
+A copy is this draft where every line reports `OK` and the folder holds no other file.
 
 ## Publisher, licence and comments
 

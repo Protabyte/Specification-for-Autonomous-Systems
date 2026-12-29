@@ -1,6 +1,6 @@
 # Terms
 
-**Document:** PS-AS terms · **Version:** 0.1, public draft 1 · **Class:** Informative · **Date:** December 2026
+**Document:** PS-AS terms · **Version:** 0.1, public draft 2 · **Class:** Informative · **Date:** December 2026
 
 A reading aid for [SPECIFICATION.md](SPECIFICATION.md). Each term has one line and the place that fixes it. The definitions are in [TERMINOLOGY.md](TERMINOLOGY.md): section 8 for the terms version 0.1 adds, and the earlier sections for the rest. Where this page and that document differ, that document governs. This page adds no requirement.
 

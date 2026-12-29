@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:protabyte:specification:release:0.1:schema:case",
   "title": "Case",
-  "description": "Version 0.1, public draft 1. Implements AS-D-1(a) and (d) and the part of AS-U-8(d) that a case can state. A case has no status member: its review is a decision record that names its digest (AS-U-4(d)).",
+  "description": "Version 0.1, public draft 2. Implements AS-D-1(a) and (d) and the part of AS-U-8(d) that a case can state. A case has no status member: its review is a decision record that names its digest (AS-U-4(d)).",
   "type": "object",
   "additionalProperties": false,
   "required": [

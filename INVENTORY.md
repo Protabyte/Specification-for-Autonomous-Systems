@@ -1,8 +1,8 @@
 # Inventory
 
-**Document:** PS-AS inventory · **Version:** 0.1, public draft 1 · **Class:** Record · **Date:** December 2026
+**Document:** PS-AS inventory · **Version:** 0.1, public draft 2 · **Class:** Record · **Date:** December 2026
 
-This revision contains 218 files, counting this page and the manifest. [MANIFEST.sha256](MANIFEST.sha256) gives the SHA-256 digest of each file except itself, in the form that `shasum -a 256 -c` reads. A copy matches this revision when every digest matches and the folder holds no other file.
+Every file of this draft: 218 files, counting this page and the manifest. [MANIFEST.sha256](MANIFEST.sha256) gives the SHA-256 digest of each file except itself, in the form that `shasum -a 256 -c` reads. A copy is this draft where every digest matches and the folder holds no other file.
 
 | Kind | Files |
 |---|---|
@@ -16,17 +16,17 @@ This revision contains 218 files, counting this page and the manifest. [MANIFEST
 
 | File | Class | Bytes | Contents |
 |---|---|---|---|
-| `README.md` | Informative | 5891 | Entry point, status, CLI checks and document map |
-| `STATUS.md` | Informative | 12477 | Publication status and experimental results |
-| `SCOPE-AND-LIMITATIONS.md` | Informative | 14133 | Scope, exclusions, reserved functionality and known limits |
+| `README.md` | Informative | 5164 | Entry point, status and document map |
+| `STATUS.md` | Informative | 13843 | Publication status and experimental results |
+| `SCOPE-AND-LIMITATIONS.md` | Informative | 14138 | Scope, exclusions, reserved functionality and known limits |
 | `LICENSE.md` | Notice | 685 | Notice of the licence |
-| `NOTICE.md` | Notice | 2658 | Copyright, attribution, authorship and what the licence does not cover |
+| `NOTICE.md` | Notice | 2665 | Copyright, attribution, authorship and what the licence does not cover |
 | `CONTRIBUTING.md` | Notice | 1482 | How to comment, and change control |
 | `specification/SPECIFICATION.md` | Normative | 105906 | The rules: AS-U-1 to AS-U-14, AS-D-1 to AS-D-11, AS-GR-1 to AS-GR-14 |
 | `specification/TERMINOLOGY.md` | Normative | 20222 | Terminology and definitions |
 | `specification/TERMS.md` | Informative | 9472 | The terms in one line each |
-| `specification/ANNEXES.md` | Informative | 39059 | Annexes A to D |
-| `guide/DEVELOPER-GUIDE.md` | Informative | 19558 | Where an implementer starts |
+| `specification/ANNEXES.md` | Informative | 39446 | Annexes A to D |
+| `guide/DEVELOPER-GUIDE.md` | Informative | 22803 | Where an implementer starts |
 | `schemas/README.md` | Normative | 29628 | The schema page |
 
 ## Schemas
@@ -135,14 +135,14 @@ This revision contains 218 files, counting this page and the manifest. [MANIFEST
 | `schemas/examples/result.invalid-subject-without-a-digest.json` | Example record | 5750 | Refused: subject without a digest |
 | `schemas/examples/result.invalid-suite-by-name-only.json` | Example record | 5771 | Refused: suite by name only |
 | `schemas/examples/result.invalid-unverified-with-no-reason.json` | Example record | 5755 | Refused: unverified with no reason |
-| `schemas/examples/result.valid-about-a-run.json` | Example record | 4034 | Accepted: about a run |
+| `schemas/examples/result.valid-about-a-run.json` | Example record | 4060 | Accepted: about a run |
 | `schemas/examples/result.valid-caught-and-not-only-by-informed-cases.json` | Example record | 6481 | Accepted: caught and not only by informed cases |
 | `schemas/examples/result.valid-caught-only-by-informed-cases.json` | Example record | 6607 | Accepted: caught only by informed cases |
 | `schemas/examples/result.valid-invented-illustration-of-a-judged-execution.json` | Example record | 6437 | Accepted: invented illustration of a judged execution |
-| `schemas/examples/result.valid-nothing-reviewed.json` | Example record | 5862 | Accepted: nothing reviewed |
-| `schemas/examples/result.valid-subject-named-by-a-commit.json` | Example record | 5758 | Accepted: subject named by a commit |
-| `schemas/examples/result.valid-subject-record.json` | Example record | 4694 | Accepted: subject record |
-| `schemas/examples/result.valid-with-members-a-reader-ignores.json` | Example record | 6208 | Accepted: with members a reader ignores |
+| `schemas/examples/result.valid-nothing-reviewed.json` | Example record | 5888 | Accepted: nothing reviewed |
+| `schemas/examples/result.valid-subject-named-by-a-commit.json` | Example record | 5784 | Accepted: subject named by a commit |
+| `schemas/examples/result.valid-subject-record.json` | Example record | 4720 | Accepted: subject record |
+| `schemas/examples/result.valid-with-members-a-reader-ignores.json` | Example record | 6234 | Accepted: with members a reader ignores |
 | `schemas/examples/run-event.invalid-acceptance-without-its-basis.json` | Example record | 539 | Refused: acceptance without its basis |
 | `schemas/examples/run-event.invalid-acceptance-without-the-four-tests.json` | Example record | 544 | Refused: acceptance without the four tests |
 | `schemas/examples/run-event.invalid-check-before-an-effect-without-the-effect.json` | Example record | 1314 | Refused: check before an effect without the effect |

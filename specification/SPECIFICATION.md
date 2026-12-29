@@ -1,6 +1,6 @@
 # Protabyte — Specification for Autonomous Systems
 
-**Document:** PS-AS · **Version:** 0.1, public draft 1 · **Status:** Experimental draft · **Class:** Normative · **Date:** December 2026
+**Document:** PS-AS · **Version:** 0.1, public draft 2 · **Status:** Experimental draft · **Class:** Normative · **Date:** December 2026
 
 **Publisher:** Protabyte, LLC · **Licence:** [CC BY 4.0](../LICENSE.md)
 

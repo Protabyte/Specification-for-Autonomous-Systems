@@ -1,6 +1,6 @@
 # Licence
 
-Protabyte — Specification for Autonomous Systems, version 0.1, public draft 1.
+Protabyte — Specification for Autonomous Systems, version 0.1, public draft 2.
 Copyright © 2026 Protabyte, LLC.
 
 This work is licensed under the Creative Commons Attribution 4.0 International License.

@@ -1,6 +1,6 @@
 # Terminology and definitions
 
-**Document:** PS-TERM · **Version:** 0.1, public draft 1 · **Status:** Experimental draft · **Class:** Normative · **Date:** December 2026
+**Document:** PS-TERM · **Version:** 0.1, public draft 2 · **Status:** Experimental draft · **Class:** Normative · **Date:** December 2026
 
 Terms defined here are used with these meanings in the [specification](SPECIFICATION.md) and in every document published with it. Where an established standard already defines a term, this document adopts that definition and names the source. A term that appears in **bold** in another normative document refers to its entry here.
 

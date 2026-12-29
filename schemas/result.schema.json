@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:protabyte:specification:release:0.1:schema:result",
   "title": "Result, carried in an in-toto Statement",
-  "description": "Version 0.1, public draft 1. Implements AS-D-11(a): an in-toto Statement, version 1, whose predicate is this standard's result type. The predicate implements AS-U-3(a), AS-U-6 to AS-U-9, AS-D-5(c) to (f), AS-D-7(b), AS-D-8, AS-D-9(e), AS-GR-11(a) and AS-GR-12(c). A reader ignores a member it does not recognize, as in-toto says and as AS-U-11(c) says for evidence, so this schema does not refuse unknown members. It refuses three member names in the predicate that would state acceptance (AS-U-10(a)).",
+  "description": "Version 0.1, public draft 2. Implements AS-D-11(a): an in-toto Statement, version 1, whose predicate is this standard's result type. The predicate implements AS-U-3(a), AS-U-6 to AS-U-9, AS-D-5(c) to (f), AS-D-7(b), AS-D-8, AS-D-9(e), AS-GR-11(a) and AS-GR-12(c). A reader ignores a member it does not recognize, as in-toto says and as AS-U-11(c) says for evidence, so this schema does not refuse unknown members. It refuses three member names in the predicate that would state acceptance (AS-U-10(a)).",
   "type": "object",
   "required": [
     "_type",

@@ -1,6 +1,6 @@
 # Schemas
 
-**Document:** PS-AS schemas · **Version:** 0.1, public draft 1 · **Class:** Normative · **Date:** December 2026
+**Document:** PS-AS schemas · **Version:** 0.1, public draft 2 · **Class:** Normative · **Date:** December 2026
 
 The seven schemas of the [specification](../specification/SPECIFICATION.md). They are JSON Schema, draft 2020-12. Their conventions are identifiers, semantic versions, `sha256:` digests, and refusal of members a schema does not define. The result schema is the exception to the last: a reader of evidence ignores what it does not recognize (AS-U-11(c)).
 

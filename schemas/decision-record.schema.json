@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:protabyte:specification:release:0.1:schema:decision-record:0.1",
   "title": "Decision record",
-  "description": "Version 0.1, public draft 1. Implements AS-U-5(b) to (d), AS-U-4(d), AS-U-10 and AS-GR-7. One shape for every decision the standard calls for. Where a constraint requires approval by a named human role (AS-GR-7(d)), the record is a response acceptance decided by a person, with the role named.",
+  "description": "Version 0.1, public draft 2. Implements AS-U-5(b) to (d), AS-U-4(d), AS-U-10 and AS-GR-7. One shape for every decision the standard calls for. Where a constraint requires approval by a named human role (AS-GR-7(d)), the record is a response acceptance decided by a person, with the role named.",
   "type": "object",
   "additionalProperties": false,
   "required": [

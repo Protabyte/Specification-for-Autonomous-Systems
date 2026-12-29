@@ -73,6 +73,7 @@
       "method": "AS-D-6 and AS-D-7",
       "verdict": "unverified",
       "reasons": [
+        "nothing-judged",
         "not-run",
         "not-reviewed",
         "control-not-run",

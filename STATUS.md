@@ -1,6 +1,6 @@
 # Status
 
-**Document:** PS-AS status · **Version:** 0.1, public draft 1 · **Class:** Informative · **Date:** December 2026
+**Document:** PS-AS status · **Version:** 0.1, public draft 2 · **Class:** Informative · **Date:** December 2026
 
 The publication status of the [specification](specification/SPECIFICATION.md), what has been tried, and what has not been shown. This page reports experimental results. It states no requirement and supports no claim.
 
@@ -8,9 +8,9 @@ The publication status of the [specification](specification/SPECIFICATION.md), w
 
 | | |
 |---|---|
-| Version | 0.1, public draft 1 |
+| Version | 0.1, public draft 2 |
 | Maturity | Experimental draft, published for review |
-| Normative documents | The specification, the terminology and the seven schemas |
+| Normative documents | The specification, the terminology, the [schema page](schemas/README.md) and the seven schemas |
 | Stability | Rule identifiers are never reused or renumbered. Text and schemas may change in a later draft |
 | Evidence | None for any rule (section 2) |
 | Review | By the publisher and by AI systems working for it. None from outside (section 5) |
@@ -19,7 +19,7 @@ The publication status of the [specification](specification/SPECIFICATION.md), w
 
 ## 2. What holds for the rules today
 
-**Every rule of the specification is `unverified`:** there is no current basis to judge it (AS-U-6). No subject has been run against the published text, and no rule has a demonstration. The experiments in section 3 were made with an earlier draft and are evidence for no rule.
+**Every rule of the specification is `unverified`:** there is no current basis to judge it (AS-U-6). No subject has been run against the published text, and no rule has a demonstration. The original experiments and the follow-up readings in section 3 concern earlier drafts and are evidence for no rule.
 
 Under this draft a claim about a subject is `declared` or `self-assessed`, in the wording of its level (AS-U-14). The words "conforms", "conformant", "verified" and "qualified" are not used of a subject without that qualifier. A claim that relies on this specification names the draft it relied on.
 
@@ -27,9 +27,9 @@ Under this draft a claim about a subject is `declared` or `self-assessed`, in th
 
 Six experiments are planned, and [annex D](specification/ANNEXES.md) lists them with the hypotheses they test. **Three have been made.** They are reported here with their limits, including where the result counts against the draft. None is evidence for a rule, and none qualifies anything.
 
-Four limits hold for every result below.
+Four limits hold for the original three experiments.
 
-1. **An earlier draft.** Each experiment was made in December 2026 with a private draft that came before this text. The text was corrected afterwards, in part because of these results. No result was read again under the published text.
+1. **An earlier draft.** Each experiment was made in December 2026 with a private draft that came before this text. The text was corrected afterwards, in part because of these results. The later reading of the public scenarios is reported separately in section 3.2.
 2. **One organization.** Every party was an AI system working for the publisher: the writers and the reviewers of cases and answers, the implementers, the choosers of planted faults, the authors of judging tools, and those who ran and measured. In the terms of AS-U-9(d), organization is not separated.
 3. **Model family.** Most of those AI systems share one model family. Agreement among them is not evidence (AS-U-4(c), AS-GR-10(d)).
 4. **Small numbers.** Results are given as counts and not as rates.
@@ -56,17 +56,21 @@ A sample capability that computes a priority score was specified in five clauses
 
 ### 3.2 Experiment 2: two authors judge the same scenarios
 
-Two authors who did not see each other's work each judged the scenarios of [annex B.1](specification/ANNEXES.md) against the rules of part 3, from the rule text alone.
+Two authors who did not see each other's work each judged the earlier versions of the scenarios in [annex B.1](specification/ANNEXES.md) against the rules of part 3, from the rule text alone.
 
 **Result.** 31 of 52 pairs of judgements agree after one round of clarification. Before it, 29 agreed. In 20 of the 21 pairs that differ, one author answered that the scenario does not say enough to tell.
 
 **What it does not show.**
 
-- **Hypothesis H-1 is not met.** Its condition, fixed beforehand, is that the two authors differ after one round of clarification. They do.
+- **Hypothesis H-1 is not met.** H-1 predicts that two authors independently reach the same judgements. Annex D lists disagreement after one round of clarification as a reason to reject H-1. The authors still disagreed on 21 of 52 pairs.
 - **Four of six scenarios were counted against hypothesis H-4, by a count that is not the criterion annex D states.** Annex D says what counts against H-4: a variant that does not ask passes every case. This experiment had no cases that a variant could pass. Two authors judged scenarios of one sentence each. The count that the plan of the experiment used is the number of scenarios in which a run does not ask and for which one of the two authors gave no `fail`. That number is four of six, and it stands as counted. In each of the four, the author who gave no `fail` answered that the sentence does not say whether an obligation and a request were recorded before the effect. An answer that the information is not enough is not a `pass`. So the four show that one-sentence scenarios leave open what a judgement needs. They do not show a variant that does not ask passing a case. Where a scenario states what was recorded, the two authors agree, and annex B.1 says what five of the scenarios leave out. **The criterion of annex D itself has not been tried:** it needs full records and cases, and none have been judged for H-4.
 - Agreement between two authors does not show that an answer is right.
 
-**What changed in the text afterwards.** The section "How the rules of this part are judged" now says how a judgement treats what a record does not supply. That has not been tested.
+**What changed in the text afterwards.** The section "How the rules of this part are judged" explains how to treat missing records. The original experiment did not test the revision.
+
+**Follow-up on public draft 1, before the changes to B1, B9 and D2.** Two AI reviewers of the same model family worked in separate contexts under the publisher's direction. They read the public scenarios with the notes in annex B.1 and a common set of instructions. They agreed on all 52 labels before and after one clarification. After clarification, 27 agreements meant that the scenario gave too little detail for a formal judgement. That answer is a study label and is not a sixth verdict. The other answers were 17 failures, seven passes and one inconclusive judgement. Both reviewers changed the same three answers from failure to insufficient detail. Draft 2 clarifies those scenarios.
+
+Separately, the same two reviewers agreed on four invented records for AS-GR-9(b)3, the requirement to record a check before resumption. The designer chose the variations and predicted the answers. This small exercise did not test whether the check itself was correct. Neither exercise establishes H-1. The instructions and notes guided the readers, the inputs have not been shown equivalent to the earlier experiment and agreement does not establish correctness.
 
 ### 3.3 Experiment 3: a scripted replay of one recorded run
 
@@ -112,8 +116,8 @@ A hypothesis that is not met is not withdrawn by that. Annex D says what follows
 
 | Reader | What it is, and what it is not |
 |---|---|
-| AI systems that wrote none of the text under review, among them systems of a second vendor | Several readings for contradictions, gaps and wording that stops an implementer. Each finding was answered, and the corrections are in this text. The last of them was a reading of the files of this public draft before publication, by a system of a second vendor. It raised four findings, on the guide, the schema page, this page and the example records, and one ambiguity in the rule text. Each finding is answered in these files, and the ambiguity is recorded as a known limit ([SCOPE-AND-LIMITATIONS.md](SCOPE-AND-LIMITATIONS.md), section 4). These are readings under the publisher's direction. They are not an outside review, and agreement among them is not evidence |
-| The publisher | Directed the work and approved the published text |
+| AI systems that wrote none of the text under review, among them systems of a second vendor | Several readings for contradictions, gaps and wording that stops an implementer. Each finding was answered, and the corrections are in this text. A system of a second vendor reviewed the files of public draft 1 before publication. It raised four findings, on the guide, the schema page, this page and the example records, and one ambiguity in the rule text. Each finding is answered in these files, and the ambiguity is recorded as a known limit ([SCOPE-AND-LIMITATIONS.md](SCOPE-AND-LIMITATIONS.md), section 4). These are readings under the publisher's direction. They are not an outside review, and agreement among them is not evidence |
+| The publisher | Directs the work and decides whether to publish each draft |
 | A person or an organization outside the publisher | **None** |
 
 ## 6. Schemas and example records

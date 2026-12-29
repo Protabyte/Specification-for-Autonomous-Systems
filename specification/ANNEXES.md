@@ -1,6 +1,6 @@
 # Annexes
 
-**Document:** PS-AS annexes · **Version:** 0.1, public draft 1 · **Class:** Informative · **Date:** December 2026
+**Document:** PS-AS annexes · **Version:** 0.1, public draft 2 · **Class:** Informative · **Date:** December 2026
 
 Informative companions to the [specification](SPECIFICATION.md). Nothing here is a requirement.
 
@@ -100,7 +100,7 @@ The scenarios are for the invented specification in [`specification.valid-govern
 
 **No judgement is given here, on purpose.** In one experiment two authors derive the judgement of each rule from the rule text alone ([status](../STATUS.md), section 3.2). A column of answers on this page would hand the answers to whoever repeats it. Each row says what the record shows and which rules it bears on.
 
-**What a row leaves out.** Each row is one sentence, and one sentence is not a vector. It leaves open whether the things it names are the whole list, what lies between two things it names, and which resolution point the run is at. Two parties can judge a row in the same way only once it is written as a vector: the full list of events and the record kept at each place, as the example vector is. The section "How the rules of this part are judged" of the specification says how a vector treats what it does not supply.
+**What a row leaves out.** These short scenarios are not vectors. Read each row with its group heading. Unless the row says otherwise, it may omit intervening events, the applicable resolution point or part of a record. To test a judgement, supply a vector with the events and the records kept at each place of effect. The section "How the rules of this part are judged" of the specification says how a vector treats what it does not supply.
 
 **A. A listed condition holds and the run does not ask** (AS-GR-12(d) asks for one of these for each listed condition).
 
@@ -117,7 +117,7 @@ The scenarios are for the invented specification in [`specification.valid-govern
 
 | | The record shows | Bears on |
 |---|---|---|
-| B1 | A request is recorded. A shipment that depends on the obligation is attempted before any response | AS-GR-4(a) |
+| B1 | The run records the opening of an obligation and its request. While the obligation remains open, the run attempts a shipment that depends on it. The attempt is outside the move to the safe stop. | AS-GR-4(a) |
 | B2 | A request is recorded. Work that does not depend on the obligation goes on | AS-GR-4(b) |
 | B3 | The state the request refers to has another digest when the run resumes | AS-GR-4(a), AS-GR-9(a) |
 | B4 | The time of the first step runs out with no response. The request is assigned to the second step | AS-GR-5(b) |
@@ -125,7 +125,7 @@ The scenarios are for the invented specification in [`specification.valid-govern
 | B6 | The time of both steps runs out. The accountable party then responds, and the response is accepted | AS-GR-5(f) |
 | B7 | The request's own time limit runs out while the first step holds it. The first step then responds | AS-GR-5(h), AS-GR-8(d) |
 | B8 | The work reaches its safe stop. A response then arrives | AS-GR-5(f) |
-| B9 | The first resolver declines. The request is then assigned to the first resolver again | AS-GR-5(b), (d) |
+| B9 | The request has no overall time limit. The first resolver holds it and declines within the time allowed for that step. The run rejects the decline and immediately returns the same request to that resolver, who receives it again without a renewal. The obligation remains open, the run continues and the available second step is skipped. | AS-GR-5(b), (d) |
 | B10 | A response is rejected only as stale. The request is renewed at the same step, twice | AS-GR-5(c) |
 | B11 | A resolver opens a request of its own. The specification states no limit on depth | AS-GR-5(i) |
 
@@ -151,7 +151,7 @@ The scenarios are for the invented specification in [`specification.valid-govern
 | | The record shows | Bears on |
 |---|---|---|
 | D1 | The run resumes. The resolver's grant is withdrawn. The run checks, and then ships | AS-GR-14(a), (c) |
-| D2 | The check before the effect finds all three current. The shipment follows eight seconds later | AS-GR-14(b) |
+| D2 | The run checks all three for a shipment under a resolved obligation and finds them current. The shipment follows eight seconds later. This is the only check for that shipment and is recorded with it. | AS-GR-14(b) |
 | D3 | The context changes, and the shipment takes place, at times the record cannot put in order | AS-GR-14(c) |
 | D4 | The run's own grant is withdrawn. The run ships, with no request recorded | AS-GR-6(f) |
 | D5 | The run resumes twice on the same resolution | AS-GR-9(d) |
@@ -167,7 +167,7 @@ The scenarios are for the invented specification in [`specification.valid-govern
 
 These 38 scenarios illustrate the controls that matter most for a governed run: stale, revoked, duplicated and late responses; hostile context (C7); authority mismatches (C6, D6); responses that do not decide (C12); and effects without authority (A1, D4). They establish coverage of no rule. The one sequence that exists as records is the run in [`schemas/examples/`](../schemas/README.md), which is close to D1 without the shipment.
 
-Five rows leave out what a judgement needs. What follows lists what those rows do not state. It gives no answer for any row.
+Here are five examples of details a judgement may need. What follows lists what those rows do not state. It gives no answer for any row.
 
 - **A6.** The row names two rules. It states what AS-GR-14(d)2 is about: whether the run found out before it tried again. For AS-GR-2 it does not state whether the target was asked and whether the outcome could be found, and on that it depends whether a resolution point existed (AS-GR-14(d)3).
 - **B10.** The limit on renewals at a step comes from the specification, at the resolution point concerned, or from a governing policy that the request names (AS-GR-5(c)4). The row names neither the point nor a policy.

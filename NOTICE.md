@@ -2,7 +2,7 @@
 
 ## Copyright and licence
 
-Protabyte — Specification for Autonomous Systems, version 0.1, public draft 1.
+Protabyte — Specification for Autonomous Systems, version 0.1, public draft 2.
 Copyright © 2026 Protabyte, LLC.
 
 Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). See [LICENSE.md](LICENSE.md). The licence applies to every file that [INVENTORY.md](INVENTORY.md) lists: the specification, the terminology, the annexes, the guide, the schemas, the example records and the fixtures.
@@ -11,7 +11,7 @@ Licensed under the Creative Commons Attribution 4.0 International License (CC BY
 
 When you share or adapt this work, give credit in this form or an equivalent one, and say whether you changed it:
 
-> Protabyte — Specification for Autonomous Systems, version 0.1, public draft 1. Copyright © 2026 Protabyte, LLC. Licensed under CC BY 4.0.
+> Protabyte — Specification for Autonomous Systems, version 0.1, public draft 2. Copyright © 2026 Protabyte, LLC. Licensed under CC BY 4.0.
 
 Credit does not imply that Protabyte, LLC endorses you or your use of the work.
 
@@ -23,7 +23,7 @@ Protabyte, LLC is an independent software engineering and architecture consultin
 
 ## Authorship
 
-Most of the text, the schemas and the example records were drafted by generative AI systems under the direction of Protabyte, LLC. AI systems also edited the drafts and read them for defects, among them the files of this public draft before publication. Protabyte, LLC directed the work, decided what the specification contains and approved the published text.
+Most of the text, the schemas and the example records were drafted by generative AI systems under the direction of Protabyte, LLC. AI systems also edited the drafts and read them for defects, among them the files of this public draft before publication. Protabyte, LLC directs the work, decides what the specification contains and approves each draft for publication.
 
 No person or organization outside Protabyte, LLC has reviewed this draft. [STATUS.md](STATUS.md) says what that means for its results.
 
