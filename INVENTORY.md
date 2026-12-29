@@ -2,7 +2,7 @@
 
 **Document:** PS-AS inventory · **Version:** 0.1, public draft 1 · **Class:** Record · **Date:** December 2026
 
-Every file of this draft: 218 files, counting this page and the manifest. [MANIFEST.sha256](MANIFEST.sha256) gives the SHA-256 digest of each file except itself, in the form that `shasum -a 256 -c` reads. A copy is this draft where every digest matches and the folder holds no other file.
+This revision contains 218 files, counting this page and the manifest. [MANIFEST.sha256](MANIFEST.sha256) gives the SHA-256 digest of each file except itself, in the form that `shasum -a 256 -c` reads. A copy matches this revision when every digest matches and the folder holds no other file.
 
 | Kind | Files |
 |---|---|
@@ -16,7 +16,7 @@ Every file of this draft: 218 files, counting this page and the manifest. [MANIF
 
 | File | Class | Bytes | Contents |
 |---|---|---|---|
-| `README.md` | Informative | 4544 | Entry point, status and document map |
+| `README.md` | Informative | 5891 | Entry point, status, CLI checks and document map |
 | `STATUS.md` | Informative | 12477 | Publication status and experimental results |
 | `SCOPE-AND-LIMITATIONS.md` | Informative | 14133 | Scope, exclusions, reserved functionality and known limits |
 | `LICENSE.md` | Notice | 685 | Notice of the licence |
