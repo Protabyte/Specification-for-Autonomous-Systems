@@ -16,7 +16,7 @@ Every file of this repository revision: 218 files, counting this page and the ma
 
 | File | Class | Bytes | Contents |
 |---|---|---|---|
-| `README.md` | Informative | 8710 | Entry point, status, Draft 1 download and document map |
+| `README.md` | Informative | 10525 | Entry point, status, draft downloads and document map |
 | `STATUS.md` | Informative | 14057 | Publication status and experimental results |
 | `SCOPE-AND-LIMITATIONS.md` | Informative | 14138 | Scope, exclusions, reserved functionality and known limits |
 | `LICENSE.md` | Notice | 685 | Notice of the licence |
