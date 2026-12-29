@@ -1,0 +1,16 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 8,
+  "at": "2027-01-04T15:05:02Z",
+  "type": "request-renewed",
+  "cause": "AS-GR-5(c)",
+  "by": {
+    "name": "example-controller",
+    "kind": "automated-system"
+  },
+  "obligation": "ob-0001",
+  "request": "req-0002",
+  "requestDigest": "sha256:21b58eaf80d67b2b474d42581ca75562d4cd55b33cc87aa01ed15d2ec747de49",
+  "replaces": "req-0001"
+}

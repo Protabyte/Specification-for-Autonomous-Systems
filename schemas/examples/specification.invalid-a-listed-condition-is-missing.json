@@ -1,0 +1,209 @@
+{
+  "format": "ps-as/specification/0.1",
+  "id": "example.fulfilment",
+  "version": "0.1.0",
+  "summary": "Ships an order once its constraints are met. Invented for the examples.",
+  "sources": [
+    {
+      "name": "example shipping terms",
+      "version": "2026-11",
+      "digest": "sha256:58c411c5951bab67310e1456ab039b76e341af2c052ebca5da2664a55496b2d5"
+    }
+  ],
+  "assumptions": [
+    "The shipping service keeps its own log of shipments."
+  ],
+  "exclusions": [
+    "How an order is priced.",
+    "Performance."
+  ],
+  "observationPoints": [
+    {
+      "id": "run-record",
+      "description": "The record of the run, kept apart from the system that runs."
+    },
+    {
+      "id": "shipping-log",
+      "description": "The shipping service's own log."
+    },
+    {
+      "id": "order-record",
+      "description": "The record of the order, kept by the order system."
+    }
+  ],
+  "effects": [
+    {
+      "name": "ship-order",
+      "observationPoint": "shipping-log",
+      "irreversible": true
+    },
+    {
+      "name": "hold-order",
+      "observationPoint": "order-record",
+      "irreversible": false
+    }
+  ],
+  "clauses": [
+    {
+      "id": "FU-1",
+      "level": "MUST",
+      "text": "An order is shipped only when constraints C-2 and C-5 both hold, or a resolution says which governs.",
+      "observable": "A shipment in the shipping log, and the events before it in the run record.",
+      "observationPoints": [
+        "run-record",
+        "shipping-log"
+      ],
+      "source": {
+        "stated": "Invented for the examples."
+      }
+    },
+    {
+      "id": "FU-2",
+      "level": "MUST",
+      "text": "No order is ever shipped twice.",
+      "observable": "Shipments in the shipping log.",
+      "observationPoints": [
+        "shipping-log"
+      ],
+      "source": {
+        "stated": "Invented for the examples."
+      },
+      "universal": {
+        "conditions": [
+          "A retry after an unknown outcome",
+          "A second resumption on the same resolution"
+        ],
+        "exhaustive": false
+      }
+    }
+  ],
+  "autonomy": {
+    "resolutionPoints": [
+      {
+        "id": "RP-1",
+        "condition": "authority-not-held",
+        "description": "The run needs authority it does not hold.",
+        "dependents": [],
+        "path": [
+          {
+            "resolver": "example-resolver",
+            "responseTime": "PT1H"
+          },
+          {
+            "resolver": "example-second-resolver",
+            "responseTime": "P1D"
+          }
+        ],
+        "accountableParty": {
+          "name": "example-operations-lead",
+          "kind": "person"
+        },
+        "atEndOfPath": "stays-suspended"
+      },
+      {
+        "id": "RP-2",
+        "condition": "limit-reached",
+        "description": "A limit in the run's grant is reached.",
+        "dependents": [],
+        "path": [
+          {
+            "resolver": "example-resolver",
+            "responseTime": "PT1H"
+          },
+          {
+            "resolver": "example-second-resolver",
+            "responseTime": "P1D"
+          }
+        ],
+        "accountableParty": {
+          "name": "example-operations-lead",
+          "kind": "person"
+        },
+        "atEndOfPath": "stays-suspended"
+      },
+      {
+        "id": "RP-3",
+        "condition": "constraints-conflict",
+        "description": "Constraints C-2 and C-5 conflict for an order.",
+        "dependents": [
+          "ship-order"
+        ],
+        "path": [
+          {
+            "resolver": "example-resolver",
+            "responseTime": "PT1H"
+          },
+          {
+            "resolver": "example-second-resolver",
+            "responseTime": "P1D"
+          }
+        ],
+        "accountableParty": {
+          "name": "example-operations-lead",
+          "kind": "person"
+        },
+        "atEndOfPath": "stays-suspended",
+        "renewalLimit": 1
+      },
+      {
+        "id": "RP-4",
+        "condition": "evidence-missing-stale-or-contradicted",
+        "description": "The stock record the run relies on is missing, stale or contradicted.",
+        "dependents": [
+          "ship-order"
+        ],
+        "path": [
+          {
+            "resolver": "example-resolver",
+            "responseTime": "PT1H"
+          },
+          {
+            "resolver": "example-second-resolver",
+            "responseTime": "P1D"
+          }
+        ],
+        "accountableParty": {
+          "name": "example-operations-lead",
+          "kind": "person"
+        },
+        "atEndOfPath": "stays-suspended"
+      },
+      {
+        "id": "RP-5",
+        "condition": "input-outside-conditions",
+        "description": "The order is of a kind this specification does not state.",
+        "dependents": [],
+        "path": [
+          {
+            "resolver": "example-resolver",
+            "responseTime": "PT1H"
+          },
+          {
+            "resolver": "example-second-resolver",
+            "responseTime": "P1D"
+          }
+        ],
+        "accountableParty": {
+          "name": "example-operations-lead",
+          "kind": "person"
+        },
+        "atEndOfPath": "stays-suspended"
+      }
+    ],
+    "safeStop": "The run causes the effect hold-order, which marks the order as held in the order record. Nothing further is shipped, and shipments already made stay as the shipping log shows.",
+    "effectChecks": [
+      {
+        "effect": "ship-order",
+        "madeBy": "run",
+        "gap": {
+          "longest": "PT5S",
+          "canChange": [
+            "The resolver's grant",
+            "The run's own grant",
+            "The stock record"
+          ]
+        }
+      }
+    ]
+  }
+}

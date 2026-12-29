@@ -1,0 +1,13 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 3,
+  "at": "2027-01-04T15:00:21Z",
+  "type": "stopped",
+  "cause": "The work finished",
+  "by": {
+    "name": "example-controller",
+    "kind": "automated-system"
+  },
+  "checkpoint": "sha256:5eb8ffd5d68d73a11aefed9a831c894f986f6dacc0a230630239ad854f3aa2f9"
+}

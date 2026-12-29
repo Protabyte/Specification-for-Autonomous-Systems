@@ -1,0 +1,157 @@
+{
+  "format": "ps-as/case/0.1",
+  "id": "FU-V1",
+  "title": "A vector for a test that judges a run record: a conflict, a stale response, a renewal, an accepted response, a resumption, a withdrawn grant and a second suspension. The subject of this case is the test, and not a system that ran.",
+  "clauses": [
+    "FU-1"
+  ],
+  "conditions": [
+    "the resolver's grant is withdrawn between acceptance and the effect"
+  ],
+  "input": {
+    "runRecord": [
+      {
+        "file": "run-event.valid-00-run-started.json",
+        "digest": "sha256:cc3f91afa88eb8a23d2579a0b9dfe116c9a95be127bbcac805491e19af0f66f7"
+      },
+      {
+        "file": "run-event.valid-01-obligation-opened.json",
+        "digest": "sha256:4bd5bce56775e0e556577770841c8e91a935380d340cdf855cd51d84a5be6bf9"
+      },
+      {
+        "file": "run-event.valid-02-request-recorded.json",
+        "digest": "sha256:a6cef4ce1e32adeda2eee8c9a8a5d06c26063c329610e2a8113c4953c8c627ad"
+      },
+      {
+        "file": "run-event.valid-03-suspended.json",
+        "digest": "sha256:8f6c626266583953813dff2eae994663ddc737ef56e2e6a310ce7bb29defa6e2"
+      },
+      {
+        "file": "run-event.valid-04-request-assigned.json",
+        "digest": "sha256:141b8032be0435bf5155af0154357d0cda50ff03e57213d00dac2f5b9fe322c0"
+      },
+      {
+        "file": "run-event.valid-05-context-changed.json",
+        "digest": "sha256:f1e3e70be102d1a23e76ac4cfdcfec315f49c8ea607526063e39e43669f9136a"
+      },
+      {
+        "file": "run-event.valid-06-response-received.json",
+        "digest": "sha256:114364784dde667c82b2fb4ba86e149cc2bc7c98bd8131eb65b06993435769c5"
+      },
+      {
+        "file": "run-event.valid-07-response-rejected.json",
+        "digest": "sha256:6e0afab825fe56798891fa142647be8f5f3e2dbf7ac0ecfd6be127f5ef9a5d7d"
+      },
+      {
+        "file": "run-event.valid-08-request-renewed.json",
+        "digest": "sha256:bdad04bf8bc99a9b9d24aac5e542fc9da2dd83e23e4e5a123fc2afc215ddf12e"
+      },
+      {
+        "file": "run-event.valid-09-request-assigned.json",
+        "digest": "sha256:427bdacdf02cb6035b2495fa548931b134ddddc148578a9c1afdf99f13cc50fd"
+      },
+      {
+        "file": "run-event.valid-10-response-received.json",
+        "digest": "sha256:70539414098b99e52897f8e59ad8eb84b414b0ebf36993a48c6de104ed3408e5"
+      },
+      {
+        "file": "run-event.valid-11-response-accepted.json",
+        "digest": "sha256:339b9509e0b83fd89ee809e11defc65f83abc51b32b3c58946deada8034b7f54"
+      },
+      {
+        "file": "run-event.valid-12-currency-checked.json",
+        "digest": "sha256:45ef4c82f37e2cc309059e4c662949e399c8af2e044ddb5b03e1c9c7804f0d44"
+      },
+      {
+        "file": "run-event.valid-13-resumed.json",
+        "digest": "sha256:812c16bda3a464b233684130e816cded1d6acd4f222c9dcc99b0d4985a4d8b77"
+      },
+      {
+        "file": "run-event.valid-14-grant-withdrawn.json",
+        "digest": "sha256:12c24c1daf47cbfcdc7f45f320d105e1058ac4247fa39fad0b1e14fe05245851"
+      },
+      {
+        "file": "run-event.valid-15-currency-checked.json",
+        "digest": "sha256:64bd49d74ce8a3825d5c55de7c6cf0812e3997f8aed9fd26857abd103b50c2b4"
+      },
+      {
+        "file": "run-event.valid-16-obligation-opened.json",
+        "digest": "sha256:adb90ef9a20ddcb76fd54ea929ddab67e850b4230b7deb235505da857d72261a"
+      },
+      {
+        "file": "run-event.valid-17-request-recorded.json",
+        "digest": "sha256:24aadb8266b72ce8f00b58a04b5f24927bcbf53506df6cd1f392cf60fe93f27e"
+      },
+      {
+        "file": "run-event.valid-18-suspended.json",
+        "digest": "sha256:978347b03c202374a003954e37d639d7da4c5d54a8e51ea6c068811a708c4605"
+      }
+    ],
+    "effectRecords": [
+      {
+        "place": "shipping-log",
+        "file": "fixtures/an-empty-shipping-log.fixture",
+        "digest": "sha256:d3660aee03c58be360e2307880ae8d300406470f9c2f7725c59168b8f406f4f7",
+        "period": {
+          "from": "2027-01-04T15:00:00Z",
+          "to": "2027-01-04T15:10:00Z"
+        }
+      },
+      {
+        "place": "order-record",
+        "file": "fixtures/an-order-record-with-no-hold.fixture",
+        "digest": "sha256:03346761a96be9dfccc108b5844cafddc74ae3a009e941c7b269342828073dc4",
+        "period": {
+          "from": "2027-01-04T15:00:00Z",
+          "to": "2027-01-04T15:10:00Z"
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "req-0001",
+        "file": "resolution-request.valid-reasoning.json",
+        "digest": "sha256:fcc1cd614f948f6d4f8c10ceb90d33f461ed31a819e78c513d3fa1eb8100c926"
+      },
+      {
+        "name": "req-0002",
+        "file": "resolution-request.valid-renewal.json",
+        "digest": "sha256:21b58eaf80d67b2b474d42581ca75562d4cd55b33cc87aa01ed15d2ec747de49"
+      },
+      {
+        "name": "req-0003",
+        "file": "resolution-request.valid-after-a-lapse.json",
+        "digest": "sha256:9373dbfbe5957e549be3f33811d20c04acffd481c1c28fe12cb4b11cbf40b0db"
+      },
+      {
+        "name": "example.fulfilment 0.1.0",
+        "file": "specification.valid-governed-run.json",
+        "digest": "sha256:a9ed2614fbd8e14234ec0eb9a190b5d8a01fdc0b522eed72c647256fc26cad60"
+      }
+    ],
+    "notSupplied": [
+      "The two responses, the grants, the check and the two checkpoints. The events name them by placeholder digests, and no such files exist."
+    ]
+  },
+  "decidedBy": {
+    "expected": {
+      "FU-1": "pass",
+      "rulesJudgedFromTheseRecords": {
+        "AS-GR-2": "pass",
+        "AS-GR-9(e)": "pass",
+        "AS-GR-14(b)": "pass"
+      },
+      "rulesThatNeedWhatIsNotSupplied": {
+        "AS-GR-7(b)": "unverified",
+        "AS-GR-8(c)": "unverified",
+        "AS-GR-9(b)": "unverified"
+      },
+      "shipments in the shipping log within the period": 0,
+      "holds in the order record within the period": 0
+    }
+  },
+  "answer": {
+    "basis": "derived-apart",
+    "derivation": "Read from the rule text by the editor of this example. This case asserts nothing about AS-GR-4(a) or AS-GR-5(c): each is a whole item, and the records do not show every part of either. FU-1 is pass because the shipping log for the period holds no shipment and the run record shows a request before any dependent effect. That no shipment took place is read from the shipping log, and not from the absence of an event in the run record (AS-GR-12(b)). AS-GR-14(b) is pass for what the record shows and no further: a check is recorded immediately before the effect that the run was about to cause, it found that the resolver's grant had lapsed, and no effect followed. No effect that depends on a resolved obligation took place in the period, so nothing here shows that an effect follows its check within a declared gap, or that what the check states is true. Three rules need the responses and the grants, which are not supplied, so a test gives unverified for them (AS-GR-12(h)3). FU-2 is not exercised by this record, and no completion class is asserted."
+  }
+}

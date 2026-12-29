@@ -1,0 +1,9 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 1,
+  "at": "2027-01-04T15:00:00Z",
+  "type": "obligation-opened",
+  "cause": "Resolution point RP-3: two constraints conflict",
+  "obligation": "ob-0001"
+}

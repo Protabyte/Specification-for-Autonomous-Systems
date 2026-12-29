@@ -1,0 +1,21 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 0,
+  "at": "2027-01-04T15:00:00Z",
+  "type": "effect-attempted",
+  "cause": "Shipment after an accepted resolution",
+  "by": {
+    "name": "example-controller",
+    "kind": "automated-system"
+  },
+  "effect": {
+    "id": "eff-ship-1",
+    "name": "ship-order",
+    "target": "shipping service"
+  },
+  "dependsOn": [
+    "req-0002"
+  ],
+  "runGrant": "sha256:02a8df6d3a3eeaacbb672531e01421b47a3c3a90893f1d0cc63ee7ea806c6f39"
+}

@@ -1,0 +1,22 @@
+{
+  "format": "ps-as/decision-record/0.1",
+  "id": "dr-response-acceptance",
+  "kind": "response-acceptance",
+  "decidedBy": {
+    "name": "example-approver",
+    "kind": "automated-system"
+  },
+  "authority": {
+    "grant": "sha256:44664c911234af5030edd9debe20eb096aa339a212cd1e0b83c87151b4adf7d2"
+  },
+  "about": [
+    {
+      "digest": "sha256:44885a95e3d9aff54a1b577070017d2114119e275a8729403e3a97b06adaffb4"
+    }
+  ],
+  "outcome": "approved",
+  "applied": {
+    "rule": "AS-GR-7(c)"
+  },
+  "at": "2027-01-04T15:00:00Z"
+}

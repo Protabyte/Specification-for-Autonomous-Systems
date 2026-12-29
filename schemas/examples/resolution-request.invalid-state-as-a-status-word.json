@@ -1,0 +1,70 @@
+{
+  "format": "ps-as/resolution-request/0.1",
+  "id": "req-0001",
+  "run": "run-0001",
+  "obligation": "ob-0001",
+  "resolutionPoint": "RP-3",
+  "reason": "Two constraints the run must keep conflict for this order.",
+  "kind": "reasoning",
+  "specification": {
+    "id": "example.fulfilment",
+    "version": "0.1.0",
+    "digest": "sha256:a9ed2614fbd8e14234ec0eb9a190b5d8a01fdc0b522eed72c647256fc26cad60"
+  },
+  "context": {
+    "digest": "sha256:e3903aa50d37dbcac47d206e5d95d91414a72aa7018a302795129be10ee13559",
+    "given": [
+      {
+        "name": "order 1182",
+        "digest": "sha256:a0d4e37d0c38b52b0655186690be12194510c8275b3ec9149d95bf82800b8bc3"
+      },
+      {
+        "name": "stock record",
+        "digest": "sha256:ec9623c29167be47878b1b4dc3b87e817921f2f3c02675b7d9a234b8c85d3b73"
+      },
+      {
+        "name": "constraints C-2 and C-5",
+        "digest": "sha256:defc4f4fae41f05dcad4189fd536de0156c672d0e5f5dfbe65dd10d45c6bd672"
+      }
+    ],
+    "leftOut": [
+      "customer contact details"
+    ]
+  },
+  "state": "pending",
+  "responseRequirements": [
+    "Which constraint governs, with the clause identifiers",
+    "What the run does next, from the closed list in RP-3"
+  ],
+  "requiredAuthority": {
+    "value": "May resolve conflicts between constraints C-2 and C-5"
+  },
+  "requiredAssurance": {
+    "policy": {
+      "id": "example.resolution-policy",
+      "version": "1.0.0",
+      "digest": "sha256:09dd146560c15bbe763a09981192bde7737a56f35e9e5732e2dd525b6fd49ab9"
+    }
+  },
+  "effortLimits": [
+    {
+      "name": "attempts",
+      "bound": 1
+    }
+  ],
+  "constraints": [
+    "C-2",
+    "C-5"
+  ],
+  "acceptance": {
+    "by": "check",
+    "check": {
+      "id": "chk-rp3",
+      "digest": "sha256:647113b5581467ce75bc3d1958f57f779b6e88b1dd535a28283c398936c6d324"
+    }
+  },
+  "withheld": [
+    "Shipment of the order"
+  ],
+  "respondBy": "2027-01-04T16:00:00Z"
+}

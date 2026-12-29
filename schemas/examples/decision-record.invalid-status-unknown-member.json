@@ -1,0 +1,26 @@
+{
+  "format": "ps-as/decision-record/0.1",
+  "id": "dr-status",
+  "kind": "status",
+  "decidedBy": {
+    "name": "example-reviewer",
+    "kind": "person"
+  },
+  "authority": {
+    "role": "steward"
+  },
+  "about": [
+    {
+      "digest": "sha256:6c6e51027794a71cc52878191b15dd07e1f00fb4ff07f03063b64c16900e913f"
+    }
+  ],
+  "outcome": "withdrawn",
+  "applied": {
+    "rule": "AS-U-5(d)"
+  },
+  "at": "2027-01-04T15:00:00Z",
+  "conditions": [
+    "Results that rested on this suite no longer apply."
+  ],
+  "status": "withdrawn"
+}

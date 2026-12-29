@@ -1,0 +1,27 @@
+{
+  "format": "ps-as/decision-record/0.1",
+  "id": "dr-acceptance-2",
+  "kind": "acceptance",
+  "decidedBy": {
+    "name": "example-relying-party",
+    "kind": "organization"
+  },
+  "authority": {
+    "role": "relying party"
+  },
+  "about": [
+    {
+      "digest": "sha256:a97a903be22dbd4f1e5a742ea176f40635b3f433e59bd2115337d308518a87f3"
+    }
+  ],
+  "outcome": "defer",
+  "applied": {
+    "rule": "release-policy",
+    "version": "1.2.0",
+    "digest": "sha256:09dd146560c15bbe763a09981192bde7737a56f35e9e5732e2dd525b6fd49ab9"
+  },
+  "at": "2027-01-04T15:00:00Z",
+  "evidenceMissing": [
+    "A result for the binding native:go. None was presented."
+  ]
+}

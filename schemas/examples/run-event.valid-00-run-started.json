@@ -1,0 +1,18 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 0,
+  "at": "2027-01-04T15:00:00Z",
+  "type": "run-started",
+  "cause": "The run begins",
+  "by": {
+    "name": "example-controller",
+    "kind": "automated-system"
+  },
+  "specification": {
+    "id": "example.fulfilment",
+    "version": "0.1.0",
+    "digest": "sha256:a9ed2614fbd8e14234ec0eb9a190b5d8a01fdc0b522eed72c647256fc26cad60"
+  },
+  "runGrant": "sha256:02a8df6d3a3eeaacbb672531e01421b47a3c3a90893f1d0cc63ee7ea806c6f39"
+}

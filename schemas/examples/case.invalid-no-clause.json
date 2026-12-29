@@ -1,0 +1,24 @@
+{
+  "format": "ps-as/case/0.1",
+  "id": "EP-C1",
+  "title": "Given importance 3 and urgency 2, nothing overdue and not blocked, the score is 20.",
+  "clauses": [],
+  "conditions": [
+    "no clamp applies"
+  ],
+  "input": {
+    "importance": 3,
+    "urgency": 2,
+    "overdueDays": 0,
+    "blocked": false
+  },
+  "decidedBy": {
+    "expected": {
+      "score": 20
+    }
+  },
+  "answer": {
+    "basis": "derived-apart",
+    "derivation": "Worked by hand from the text of EP-1: 4 times 3, plus 4 times 2, plus 0, less 0."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "format": "ps-as/suite/0.1",
+  "id": "agenttodo.priority.example-suite",
+  "version": "0.2.0",
+  "specification": {
+    "id": "agenttodo.priority",
+    "version": "0.1.0",
+    "digest": "sha256:83585c53f022a8830f77a04d6e39e965d6b15e7ac8169828e217b837034ebdaa"
+  },
+  "bindings": [
+    "native:go",
+    "native:python",
+    "native:csharp"
+  ],
+  "cases": [
+    {
+      "id": "PR-B1",
+      "digest": "sha256:13f9ae5733703b0737ec7459afafd5756fd045eb6167140deaa1b6bacfa57864"
+    },
+    {
+      "id": "PR-B2",
+      "digest": "sha256:5f043d51defcdcc86e63787f63f506079419444aa3cec87522b6c83c0cf8558b"
+    },
+    {
+      "id": "PR-B3",
+      "digest": "sha256:64e024da978e163aa2b034f6667acaf42539c460f5098005cdf9b75ee0988032"
+    },
+    {
+      "id": "PR-B4",
+      "digest": "sha256:613d5ad55239febaaf5f9a5b919a0b3dc18c98143c1ed2076324fb2ce891def5"
+    },
+    {
+      "id": "PR-B5",
+      "digest": "sha256:e52a9e7983ede42a60a8d11a66de1e188b4d6fe570c09d5819d5b353b575e6d9"
+    },
+    {
+      "id": "PR-B6",
+      "digest": "sha256:5da3134068335d553ffdda55e5913232cc2ee762b37d65f19706d8e2cf7750f8"
+    },
+    {
+      "id": "PR-C1",
+      "digest": "sha256:8c1ccc8fba1d2079ed80b04390a3376d2146aae3d535b72a6ee213b3c765f829"
+    },
+    {
+      "id": "PR-C2",
+      "digest": "sha256:feed4e0add2b4cfd6dc49468a4af07064f17b5c66cbccbb13d0099922d657514"
+    },
+    {
+      "id": "PR-C3",
+      "digest": "sha256:8ad9a1e48da30680a9613edbe6ae3322f77ada9274e00117ed589af6f656c26c"
+    },
+    {
+      "id": "PR-C4",
+      "digest": "sha256:f2f1970f7fc615c0d3113487c9c2f0792ff6099c5d954b12c6654e973e1b7082"
+    },
+    {
+      "id": "PR-C5",
+      "digest": "sha256:dc282503e66825d95c072ca28622bc56b2c344c63a19064d221cc23584d93e84"
+    },
+    {
+      "id": "PR-C6",
+      "digest": "sha256:3dc82a758b8c14eb280c5a377235d5a3ccd6e617d88d4ff24fd6d948f98fb2c3"
+    },
+    {
+      "id": "PR-C7",
+      "digest": "sha256:1cff37de08acc1e73822cc22c970c61d3f4cce107771d70bfa660fb315b3648d"
+    }
+  ],
+  "values": {
+    "comparison": "Exact equality of JSON values at the places each case names. A member that is absent differs from one whose value is null.",
+    "integers": "literal"
+  },
+  "combining": {
+    "method": "AS-D-6 and AS-D-7"
+  }
+}

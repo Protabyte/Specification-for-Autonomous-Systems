@@ -1,0 +1,56 @@
+{
+  "format": "ps-as/resolution-request/0.1",
+  "id": "req-0020",
+  "run": "run-0020",
+  "obligation": "ob-0020",
+  "resolutionPoint": "RP-7",
+  "reason": "A payment above the stated amount needs the approval of the treasury approver.",
+  "kind": "decision",
+  "specification": {
+    "id": "example.payments",
+    "version": "0.1.0",
+    "digest": "sha256:254a7e1ded6d2ef10bb6b44773a65ba0d2867ee4921024c790f68b63adecd744"
+  },
+  "context": {
+    "digest": "sha256:ea1a02c59c2b01e34644e42073807f8007c3c8e9f75b1d4c227f4e24ecaf6bfa",
+    "given": [
+      {
+        "name": "invoice",
+        "digest": "sha256:6ca5ab103306b78ada4e2072a75d5a738fef31942b70a79cbd64881e9d933bc4"
+      },
+      {
+        "name": "purchase order",
+        "digest": "sha256:9c377c0800500568773c67b61d6339a5669083316b4f51b83dfa62d1c7a82d21"
+      },
+      {
+        "name": "supplier record",
+        "digest": "sha256:574865d6ecc9beefe7e41c6882383105e81b5436d727f4a0d7182a66dc6059d9"
+      }
+    ],
+    "leftOut": [
+      "the supplier's bank details"
+    ]
+  },
+  "state": {
+    "checkpoint": "sha256:cd9be05066d385765273a51a5d8b3d056bfba6a7cbedf285213c035a3681a3e2"
+  },
+  "responseRequirements": [
+    "Recommend release or refusal, with the reason"
+  ],
+  "requiredAuthority": {
+    "value": "May recommend on payments to suppliers. May not release one"
+  },
+  "requiredAssurance": {
+    "value": "An automated resolver with its own capability specification, named by digest or by a subject record (AS-GR-10(a))"
+  },
+  "constraints": [
+    "Payments above the stated amount need the approval of the treasury approver"
+  ],
+  "acceptance": {
+    "by": "decision",
+    "role": "treasury approver"
+  },
+  "withheld": [
+    "Release of the payment"
+  ]
+}

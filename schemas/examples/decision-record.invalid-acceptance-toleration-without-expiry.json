@@ -1,0 +1,40 @@
+{
+  "format": "ps-as/decision-record/0.1",
+  "id": "dr-acceptance",
+  "kind": "acceptance",
+  "decidedBy": {
+    "name": "example-relying-party",
+    "kind": "organization"
+  },
+  "authority": {
+    "role": "relying party"
+  },
+  "about": [
+    {
+      "digest": "sha256:a97a903be22dbd4f1e5a742ea176f40635b3f433e59bd2115337d308518a87f3"
+    }
+  ],
+  "outcome": "accept",
+  "applied": {
+    "rule": "release-policy",
+    "version": "1.2.0",
+    "digest": "sha256:09dd146560c15bbe763a09981192bde7737a56f35e9e5732e2dd525b6fd49ab9"
+  },
+  "at": "2027-01-04T15:00:00Z",
+  "evidence": [
+    "sha256:87b3b1008625788cc2322e0cde1218a256f92244b7bef3fd1c120565b002f332"
+  ],
+  "evidenceNoLongerApplying": [
+    {
+      "digest": "sha256:87b3b1008625788cc2322e0cde1218a256f92244b7bef3fd1c120565b002f332",
+      "policyRule": "R-7: a change of wording only"
+    }
+  ],
+  "tolerates": [
+    {
+      "clause": "PR-3",
+      "verdict": "unverified",
+      "reason": "Not known: no reviewed answer exists yet for an invalid input. This tolerates a gap in what is known, and not a known deviation."
+    }
+  ]
+}

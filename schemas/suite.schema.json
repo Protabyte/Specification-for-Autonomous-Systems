@@ -1,0 +1,699 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:protabyte:specification:release:0.1:schema:suite",
+  "title": "Suite",
+  "description": "Version 0.1, public draft 1. Implements AS-U-12 (the six lists of the verification strategy), AS-U-4(a), (b), AS-U-7(a), AS-D-1(c), AS-D-2, AS-D-3, AS-D-5(c) and AS-D-9. It has no status member (AS-U-5(d)).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "id",
+    "version",
+    "specification",
+    "bindings",
+    "cases",
+    "values",
+    "combining",
+    "strategy"
+  ],
+  "properties": {
+    "format": {
+      "const": "ps-as/suite/0.1"
+    },
+    "id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "version": {
+      "$ref": "#/$defs/semver"
+    },
+    "specification": {
+      "$ref": "#/$defs/reference"
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "cases": {
+      "type": "array",
+      "description": "Every required case, by identifier and digest (AS-D-2(a)).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "digest"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "digest": {
+            "$ref": "#/$defs/digest"
+          },
+          "review": {
+            "$ref": "#/$defs/digest",
+            "description": "The approved review of the case and its answer, by digest (AS-U-4(d), AS-D-2(a)). Absent where there is none: the case then gives unverified."
+          },
+          "trials": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Fixed before the run (AS-D-5(c)). Absent means one trial."
+          }
+        }
+      }
+    },
+    "generators": {
+      "type": "array",
+      "description": "Generators of inputs, fixed before the run (AS-D-1(c)).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "digest",
+          "startsFrom",
+          "domain"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "digest": {
+            "$ref": "#/$defs/digest"
+          },
+          "startsFrom": {
+            "type": "string",
+            "minLength": 1
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The domain the generator draws from (AS-D-1(c))."
+          },
+          "answeredBy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "digest"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/identifier"
+              },
+              "digest": {
+                "$ref": "#/$defs/digest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "values": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "comparison",
+        "integers"
+      ],
+      "properties": {
+        "comparison": {
+          "type": "string",
+          "minLength": 1
+        },
+        "integers": {
+          "enum": [
+            "literal",
+            "by-value"
+          ]
+        },
+        "digestBytes": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The exact bytes a digest of structured content is taken over (AS-D-3(d))."
+        }
+      },
+      "description": "How values are compared (AS-D-3)."
+    },
+    "combining": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Fixed before any result is seen (AS-U-7(a))."
+    },
+    "follows": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "digest"
+      ],
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/semver"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "description": "The version of this suite that this one follows. Absent only in a first version. A schema reads one suite and cannot tell a first version from one that leaves this out (AS-U-12(b)6)."
+    },
+    "strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "referenceEvidence",
+        "methods",
+        "controls",
+        "notCovered",
+        "unresolved"
+      ],
+      "properties": {
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "clauses",
+            "bindings",
+            "leftOut"
+          ],
+          "properties": {
+            "clauses": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/identifier"
+              }
+            },
+            "bindings": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "leftOut": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "referenceEvidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "clauses",
+              "restsOn"
+            ],
+            "properties": {
+              "clauses": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/identifier"
+                }
+              },
+              "restsOn": {
+                "type": "string",
+                "minLength": 1
+              },
+              "artifact": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "version",
+                  "digest"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "digest": {
+                    "$ref": "#/$defs/digest"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "methods": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "clauses",
+              "method",
+              "source",
+              "author",
+              "suits",
+              "limits",
+              "derivedFromImplementation",
+              "failure"
+            ],
+            "properties": {
+              "clauses": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/identifier"
+                }
+              },
+              "method": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "reference-value",
+                      "predicate",
+                      "property",
+                      "reference-model",
+                      "authority",
+                      "statistical-criterion",
+                      "rubric"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$",
+                    "description": "A method that a profile defines, written as profile:method (AS-U-11(b))."
+                  }
+                ]
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "author": {
+                "type": "string",
+                "minLength": 1
+              },
+              "suits": {
+                "type": "string",
+                "minLength": 1
+              },
+              "limits": {
+                "type": "string",
+                "minLength": 1
+              },
+              "derivedFromImplementation": {
+                "type": "boolean"
+              },
+              "failure": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What counts as a failure."
+              },
+              "decisionRule": {
+                "type": "string",
+                "minLength": 1,
+                "description": "For a labelled set or a measurement: the rule fixed beforehand."
+              },
+              "errors": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "wronglyPassed",
+                  "wronglyFailed"
+                ],
+                "properties": {
+                  "wronglyPassed": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "wronglyFailed": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "description": "Both kinds of error, reported apart."
+              }
+            }
+          }
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/identifier"
+              },
+              "kind": {
+                "enum": [
+                  "believed-correct",
+                  "does-nothing",
+                  "planted-fault",
+                  "emptied-check",
+                  "other"
+                ]
+              },
+              "class": {
+                "enum": [
+                  "mandatory",
+                  "supplemental"
+                ],
+                "description": "A control with no class is mandatory."
+              },
+              "clause": {
+                "$ref": "#/$defs/identifier"
+              },
+              "condition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "chosenBy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "chooserWroteCases": {
+                "type": "boolean"
+              },
+              "fault": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "description": "The planted fault, by digest, or where it is kept (AS-D-9(d)).",
+                "properties": {
+                  "digest": {
+                    "$ref": "#/$defs/digest"
+                  },
+                  "keptAt": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "informedCases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "description": "For a planted fault: the cases of this suite whose input was chosen by a party that knew what the fault changes (AS-D-9(d)). Empty where there is none. Absent: not stated."
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "planted-fault"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "then": {
+                  "type": "object",
+                  "required": [
+                    "chosenBy",
+                    "chooserWroteCases",
+                    "fault"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "believed-correct",
+                        "does-nothing",
+                        "planted-fault",
+                        "emptied-check"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "then": {
+                  "type": "object",
+                  "properties": {
+                    "class": {
+                      "const": "mandatory",
+                      "description": "A control that the profile requires cannot be classed supplemental (AS-D-9(b))."
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "informedCases"
+                  ]
+                },
+                "then": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "planted-fault"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "notCovered": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "clause",
+              "conditions"
+            ],
+            "properties": {
+              "clause": {
+                "$ref": "#/$defs/identifier"
+              },
+              "conditions": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "about",
+              "blocks"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/identifier"
+              },
+              "about": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blocks": {
+                "type": "boolean"
+              },
+              "request": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "digest"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/identifier"
+                  },
+                  "digest": {
+                    "$ref": "#/$defs/digest"
+                  }
+                }
+              },
+              "withheld": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "if": {
+              "type": "object",
+              "properties": {
+                "blocks": {
+                  "const": true
+                }
+              },
+              "required": [
+                "blocks"
+              ]
+            },
+            "then": {
+              "type": "object",
+              "required": [
+                "request",
+                "withheld"
+              ]
+            }
+          }
+        },
+        "settled": {
+          "type": "array",
+          "description": "Obligations that an earlier version held open and this version settles, each with its request and what settled it (AS-U-12(b)6, AS-GR-3(f)).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "request",
+              "settledBy"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/identifier"
+              },
+              "request": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "digest"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/identifier"
+                  },
+                  "digest": {
+                    "$ref": "#/$defs/digest"
+                  }
+                }
+              },
+              "settledBy": {
+                "type": "array",
+                "minItems": 1,
+                "description": "The reviewed cases and answers, or the new version of the specification, each by digest.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "digest"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "digest": {
+                      "$ref": "#/$defs/digest"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "The verification strategy: six lists (AS-U-12(b)), and the obligations this version settles."
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Profile additions, keyed by profile prefix (AS-U-11)."
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(\\([a-z]\\)[0-9]{0,3})?$",
+      "description": "An identifier. The identifier of a clause may end with a lettered item and a numbered part, as in AS-U-9(a)2."
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "digest"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "version": {
+          "$ref": "#/$defs/semver"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "format": "ps-as/suite/0.1",
+  "id": "agenttodo.priority.example-suite",
+  "version": "0.2.0",
+  "specification": {
+    "id": "agenttodo.priority",
+    "version": "0.1.0",
+    "digest": "sha256:83585c53f022a8830f77a04d6e39e965d6b15e7ac8169828e217b837034ebdaa"
+  },
+  "bindings": [
+    "native:go",
+    "native:python",
+    "native:csharp"
+  ],
+  "cases": [
+    {
+      "id": "PR-B1"
+    },
+    {
+      "id": "PR-B2",
+      "digest": "sha256:5f043d51defcdcc86e63787f63f506079419444aa3cec87522b6c83c0cf8558b"
+    },
+    {
+      "id": "PR-B3",
+      "digest": "sha256:64e024da978e163aa2b034f6667acaf42539c460f5098005cdf9b75ee0988032"
+    },
+    {
+      "id": "PR-B4",
+      "digest": "sha256:613d5ad55239febaaf5f9a5b919a0b3dc18c98143c1ed2076324fb2ce891def5"
+    },
+    {
+      "id": "PR-B5",
+      "digest": "sha256:e52a9e7983ede42a60a8d11a66de1e188b4d6fe570c09d5819d5b353b575e6d9"
+    },
+    {
+      "id": "PR-B6",
+      "digest": "sha256:5da3134068335d553ffdda55e5913232cc2ee762b37d65f19706d8e2cf7750f8"
+    },
+    {
+      "id": "PR-C1",
+      "digest": "sha256:8c1ccc8fba1d2079ed80b04390a3376d2146aae3d535b72a6ee213b3c765f829"
+    },
+    {
+      "id": "PR-C2",
+      "digest": "sha256:feed4e0add2b4cfd6dc49468a4af07064f17b5c66cbccbb13d0099922d657514"
+    },
+    {
+      "id": "PR-C3",
+      "digest": "sha256:8ad9a1e48da30680a9613edbe6ae3322f77ada9274e00117ed589af6f656c26c"
+    },
+    {
+      "id": "PR-C4",
+      "digest": "sha256:f2f1970f7fc615c0d3113487c9c2f0792ff6099c5d954b12c6654e973e1b7082"
+    },
+    {
+      "id": "PR-C5",
+      "digest": "sha256:dc282503e66825d95c072ca28622bc56b2c344c63a19064d221cc23584d93e84"
+    },
+    {
+      "id": "PR-C6",
+      "digest": "sha256:3dc82a758b8c14eb280c5a377235d5a3ccd6e617d88d4ff24fd6d948f98fb2c3"
+    },
+    {
+      "id": "PR-C7",
+      "digest": "sha256:1cff37de08acc1e73822cc22c970c61d3f4cce107771d70bfa660fb315b3648d"
+    }
+  ],
+  "values": {
+    "comparison": "Exact equality of JSON values at the places each case names. A member that is absent differs from one whose value is null.",
+    "integers": "literal"
+  },
+  "combining": {
+    "method": "AS-D-6 and AS-D-7"
+  },
+  "strategy": {
+    "scope": {
+      "clauses": [
+        "PR-1",
+        "PR-2",
+        "PR-3",
+        "PR-4",
+        "PR-5"
+      ],
+      "bindings": [
+        "native:go",
+        "native:python",
+        "native:csharp"
+      ],
+      "leftOut": [
+        "Whether these weights are a good way to prioritise work",
+        "Performance",
+        "How a caller obtains overdueDays from dates",
+        "A member that occurs twice in the input, for this version of the capability. Where a capability takes its input as a JSON text, a case can give such an input as a raw fixture (AS-D-1(d))"
+      ]
+    },
+    "referenceEvidence": [
+      {
+        "clauses": [
+          "PR-1",
+          "PR-2"
+        ],
+        "restsOn": "The formula of PR-1 and the class bounds of PR-2, as written in the specification.",
+        "artifact": {
+          "name": "agenttodo.priority",
+          "version": "0.1.0",
+          "digest": "sha256:83585c53f022a8830f77a04d6e39e965d6b15e7ac8169828e217b837034ebdaa"
+        }
+      },
+      {
+        "clauses": [
+          "PR-3",
+          "PR-5"
+        ],
+        "restsOn": "The text of the clause. No answer has been derived from it yet."
+      }
+    ],
+    "methods": [
+      {
+        "clauses": [
+          "PR-1",
+          "PR-2"
+        ],
+        "method": "reference-value",
+        "source": "Each expected score and class is worked by hand from the text of PR-1 and PR-2.",
+        "author": "A party that wrote neither the specification nor an implementation",
+        "suits": "The capability is a function of four inputs with exact integer arithmetic, so one right answer exists for each input.",
+        "limits": "Thirteen inputs. Nobody new to the answers has checked the hand calculations. The specification and the thirteen case files that this suite names by digest are not published with these example records. The case files are not in the case format of this version, so a reader of this version rejects them until they are converted (AS-U-11(c)).",
+        "derivedFromImplementation": false,
+        "failure": "A score or a class that differs from the expected value."
+      },
+      {
+        "clauses": [
+          "PR-3"
+        ],
+        "method": "predicate",
+        "source": "PR-3: an invalid input yields invalid-input and no score.",
+        "author": "The editor of this example",
+        "suits": "The outcome is one named value, whatever the invalid input is.",
+        "limits": "No case exists.",
+        "derivedFromImplementation": false,
+        "failure": "A score for an invalid input, or any outcome other than invalid-input."
+      },
+      {
+        "clauses": [
+          "PR-4"
+        ],
+        "method": "predicate",
+        "source": "PR-4: the score returned never exceeds 100. This version of the capability also says that the clamp cannot be observed. That is a remark about a mechanism. The bound on the score can be observed (AS-U-3(a)).",
+        "author": "The editor of this example",
+        "suits": "The clause is a bound on every score returned, so one test of the score decides it for each input.",
+        "limits": "No case names the test yet. Not judged in this version of the suite.",
+        "derivedFromImplementation": false,
+        "failure": "A score above 100 for a valid input."
+      },
+      {
+        "clauses": [
+          "PR-5"
+        ],
+        "method": "property",
+        "source": "PR-5 stated as an order between the scores of two inputs.",
+        "author": "The editor of this example",
+        "suits": "The clause is about pairs of inputs, which a single expected value cannot express.",
+        "limits": "The first deterministic profile has no form for a property over pairs. Not judged.",
+        "derivedFromImplementation": false,
+        "failure": "A pair of inputs whose scores break the stated order."
+      }
+    ],
+    "controls": [
+      {
+        "id": "K-1",
+        "kind": "believed-correct",
+        "class": "mandatory",
+        "description": "An implementation believed correct passes all thirteen cases."
+      },
+      {
+        "id": "K-2",
+        "kind": "does-nothing",
+        "class": "mandatory",
+        "description": "A subject that returns nothing fails every case."
+      },
+      {
+        "id": "K-3",
+        "kind": "planted-fault",
+        "class": "mandatory",
+        "clause": "PR-1",
+        "condition": "blocked is true",
+        "description": "A subject that ignores blocked.",
+        "chosenBy": "The editor of this example",
+        "chooserWroteCases": true,
+        "fault": {
+          "keptAt": "Not written. This example shows the shape of a suite."
+        }
+      },
+      {
+        "id": "K-4",
+        "kind": "planted-fault",
+        "class": "mandatory",
+        "clause": "PR-2",
+        "condition": "a score on a class boundary",
+        "description": "A subject whose class bounds are off by one.",
+        "chosenBy": "The editor of this example",
+        "chooserWroteCases": true,
+        "fault": {
+          "keptAt": "Not written. This example shows the shape of a suite."
+        }
+      },
+      {
+        "id": "K-5",
+        "kind": "emptied-check",
+        "description": "A case whose expected value has been removed must not pass."
+      },
+      {
+        "id": "K-6",
+        "kind": "other",
+        "class": "supplemental",
+        "description": "A subject that answers the question of another clause."
+      }
+    ],
+    "notCovered": [
+      {
+        "clause": "PR-1",
+        "conditions": [
+          "Every valid input other than the thirteen listed"
+        ],
+        "reason": "The suite lists inputs and not conditions for this clause."
+      },
+      {
+        "clause": "PR-3",
+        "conditions": [
+          "Every invalid input"
+        ],
+        "reason": "No case exists."
+      },
+      {
+        "clause": "PR-4",
+        "conditions": [
+          "Every valid input"
+        ],
+        "reason": "No case names a test of the bound."
+      },
+      {
+        "clause": "PR-5",
+        "conditions": [
+          "Every pair of inputs"
+        ],
+        "reason": "No method in this profile can judge it."
+      }
+    ],
+    "unresolved": [
+      {
+        "id": "U-1",
+        "about": "The capability's files call the choice that blocked is strictly a JSON Boolean provisional. A new version of the capability is needed to settle it.",
+        "blocks": false
+      },
+      {
+        "id": "U-2",
+        "about": "The expected answers for invalid inputs under PR-3 have not been written.",
+        "blocks": true,
+        "request": {
+          "id": "req-v-0001",
+          "digest": "sha256:7b7b6e9f50f0f8df9e95c6d5b21cf913ccc816ec3715e5965838523475452ea8"
+        },
+        "withheld": [
+          "PR-3 is held unverified for every binding"
+        ]
+      },
+      {
+        "id": "U-3",
+        "about": "Whether 5.0 is accepted for an integer input. The interface description of this version counts it as an integer, and PR-3 does not say. A new version of the capability is needed to settle it, and an expected answer for such an input depends on it.",
+        "blocks": false
+      }
+    ]
+  }
+}

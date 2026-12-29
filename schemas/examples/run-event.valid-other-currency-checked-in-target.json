@@ -1,0 +1,43 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 10,
+  "at": "2027-01-04T15:00:00Z",
+  "type": "currency-checked",
+  "cause": "AS-GR-14(b), made by the target as part of the effect",
+  "by": {
+    "name": "shipping service",
+    "kind": "automated-system"
+  },
+  "request": "req-0002",
+  "effect": {
+    "id": "eff-ship-1",
+    "name": "ship-order",
+    "target": "shipping service"
+  },
+  "resolverGrant": "sha256:74ee3d7f2fc5f73686df45e963925c4a4ddd1bbb211f03ebfce6dbc9e3c5ec4a",
+  "runGrant": "sha256:02a8df6d3a3eeaacbb672531e01421b47a3c3a90893f1d0cc63ee7ea806c6f39",
+  "checkedAt": "in-target",
+  "result": {
+    "context": "current",
+    "resolverGrant": "current",
+    "runGrant": "current"
+  },
+  "found": [
+    {
+      "name": "order 1182",
+      "expected": "sha256:a0d4e37d0c38b52b0655186690be12194510c8275b3ec9149d95bf82800b8bc3",
+      "found": "sha256:a0d4e37d0c38b52b0655186690be12194510c8275b3ec9149d95bf82800b8bc3"
+    },
+    {
+      "name": "stock record",
+      "expected": "sha256:7f42f00d4474564a1ed04770532d543a5271e063ef8adadc0dc36da19e64cde2",
+      "found": "sha256:7f42f00d4474564a1ed04770532d543a5271e063ef8adadc0dc36da19e64cde2"
+    },
+    {
+      "name": "constraints C-2 and C-5",
+      "expected": "sha256:defc4f4fae41f05dcad4189fd536de0156c672d0e5f5dfbe65dd10d45c6bd672",
+      "found": "sha256:defc4f4fae41f05dcad4189fd536de0156c672d0e5f5dfbe65dd10d45c6bd672"
+    }
+  ]
+}

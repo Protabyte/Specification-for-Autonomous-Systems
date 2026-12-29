@@ -1,0 +1,22 @@
+{
+  "format": "ps-as/decision-record/0.1",
+  "id": "dr-review",
+  "kind": "review",
+  "decidedBy": {
+    "name": "example-reviewer",
+    "kind": "person"
+  },
+  "authority": {
+    "role": "reviewer of answers"
+  },
+  "about": [
+    {
+      "id": "PR-C1"
+    }
+  ],
+  "outcome": "approved",
+  "applied": {
+    "rule": "AS-U-4(d)"
+  },
+  "at": "2027-01-04T15:00:00Z"
+}

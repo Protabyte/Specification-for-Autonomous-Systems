@@ -1,0 +1,232 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "an implementation of agenttodo.priority, invented",
+      "digest": {
+        "sha256": "3420956f68418eed0f6cb54b1a0ec365ce27d49413dd7e07fadc28cf1df57ffc"
+      }
+    }
+  ],
+  "predicateType": "urn:protabyte:specification:release:0.1:result",
+  "predicate": {
+    "specification": {
+      "id": "agenttodo.priority",
+      "version": "0.1.0",
+      "digest": "sha256:83585c53f022a8830f77a04d6e39e965d6b15e7ac8169828e217b837034ebdaa"
+    },
+    "suite": {
+      "id": "agenttodo.priority.example-suite",
+      "version": "0.2.0",
+      "digest": "sha256:30a5aa408926feeecf1b004d7442aba65216dc69f8ffb25475aa804cb781ddfb"
+    },
+    "tool": {
+      "name": "example-judge",
+      "version": "0.0.0",
+      "digest": "sha256:7ccffed95096631bf269c3844889e1f241b28aedc8116769b02dae5ed706ce29"
+    },
+    "issuer": {
+      "name": "example-issuer",
+      "kind": "organization"
+    },
+    "execution": {
+      "id": "exec-0001",
+      "began": "2027-01-04T15:00:00Z"
+    },
+    "binding": {
+      "name": "native:python",
+      "interface": {
+        "id": "priority-interface",
+        "digest": "sha256:7b9ef70db499cf408fa417384e68e9bd7274d0fb98fc583089a28503049f1e7d"
+      },
+      "adapter": {
+        "name": "example-adapter",
+        "version": "0.0.0",
+        "digest": "sha256:b90a3a1d691592ea118cfe1dd55397683d47524c023e84dadd13cf1cf4b445d6"
+      }
+    },
+    "subjectCovers": "The source files of the implementation.",
+    "alsoAffectsBehaviour": [
+      {
+        "name": "the language runtime",
+        "digest": "sha256:1a3197f1d2a8791f62975c1dedfc665514f3c949dae478e8ae8830e2a4756bd0"
+      }
+    ],
+    "conditions": [
+      "Nothing was run. This record shows the shape of a result and is evidence of nothing."
+    ],
+    "separation": {
+      "authorship": {
+        "state": "not declared"
+      },
+      "context": {
+        "state": "not declared"
+      },
+      "modelFamily": {
+        "state": "not declared"
+      },
+      "organization": {
+        "state": "not declared"
+      }
+    },
+    "combined": {
+      "method": "AS-D-6 and AS-D-7",
+      "verdict": "unverified",
+      "reasons": [
+        "not-run",
+        "not-reviewed",
+        "control-not-run",
+        "no-case",
+        "obligation-open",
+        "unknown-method"
+      ],
+      "counts": {
+        "pass": 0,
+        "fail": 0,
+        "inconclusive": 0,
+        "unverified": 5,
+        "notApplicable": 0
+      }
+    },
+    "controls": [
+      {
+        "control": "K-1",
+        "outcome": "not-run"
+      },
+      {
+        "control": "K-2",
+        "outcome": "not-run"
+      },
+      {
+        "control": "K-3",
+        "outcome": "not-run"
+      },
+      {
+        "control": "K-4",
+        "outcome": "not-run"
+      },
+      {
+        "control": "K-5",
+        "outcome": "not-run"
+      },
+      {
+        "control": "K-6",
+        "outcome": "not-run"
+      }
+    ],
+    "clauses": [
+      {
+        "clause": "PR-1",
+        "verdict": "unverified",
+        "coverage": [
+          {
+            "condition": "the thirteen listed inputs",
+            "state": "not-judged"
+          },
+          {
+            "condition": "every other valid input",
+            "state": "not-covered"
+          }
+        ],
+        "answers": {
+          "derivedApart": 0,
+          "copied": 0
+        },
+        "reasons": [
+          "not-run",
+          "not-reviewed",
+          "control-not-run"
+        ],
+        "cases": [
+          {
+            "case": "PR-B1",
+            "verdict": "unverified",
+            "reasons": [
+              "not-run",
+              "not-reviewed"
+            ]
+          },
+          {
+            "case": "PR-C1",
+            "verdict": "unverified",
+            "reasons": [
+              "not-run",
+              "not-reviewed"
+            ]
+          }
+        ]
+      },
+      {
+        "clause": "PR-2",
+        "verdict": "unverified",
+        "coverage": [
+          {
+            "condition": "the thirteen listed inputs",
+            "state": "not-judged"
+          }
+        ],
+        "answers": {
+          "derivedApart": 0,
+          "copied": 0
+        },
+        "reasons": [
+          "not-run",
+          "not-reviewed",
+          "control-not-run"
+        ]
+      },
+      {
+        "clause": "PR-3",
+        "verdict": "unverified",
+        "coverage": [
+          {
+            "condition": "every invalid input",
+            "state": "not-covered"
+          }
+        ],
+        "answers": {
+          "derivedApart": 0,
+          "copied": 0
+        },
+        "reasons": [
+          "no-case",
+          "obligation-open"
+        ]
+      },
+      {
+        "clause": "PR-4",
+        "verdict": "unverified",
+        "coverage": [
+          {
+            "condition": "every valid input",
+            "state": "not-covered"
+          }
+        ],
+        "answers": {
+          "derivedApart": 0,
+          "copied": 0
+        },
+        "reasons": [
+          "no-case"
+        ]
+      },
+      {
+        "clause": "PR-5",
+        "verdict": "unverified",
+        "coverage": [
+          {
+            "condition": "every pair of inputs",
+            "state": "not-covered"
+          }
+        ],
+        "answers": {
+          "derivedApart": 0,
+          "copied": 0
+        },
+        "reasons": [
+          "unknown-method"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,628 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:protabyte:specification:release:0.1:schema:specification",
+  "title": "Specification",
+  "description": "Version 0.1, public draft 1. Implements AS-U-1, AS-U-3, AS-U-6(b), AS-D-4(a), AS-D-10(c), AS-GR-1, AS-GR-5(a), (c), (e), (f), (i) and AS-GR-14(b). It has no status member (AS-U-5(d)) and names no performer (AS-U-2(b)).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "id",
+    "version",
+    "observationPoints",
+    "clauses",
+    "assumptions",
+    "exclusions"
+  ],
+  "properties": {
+    "format": {
+      "const": "ps-as/specification/0.1"
+    },
+    "id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "version": {
+      "$ref": "#/$defs/semver"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "description": "Sources that can change, each with the version read and the digest of what was read (AS-U-1(c)).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "version",
+          "digest"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "digest": {
+            "$ref": "#/$defs/digest"
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "description": "Includes every source that cannot be pinned (AS-U-1(c), AS-U-3(a)).",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "description": "What the specification does not specify (AS-U-3(a)).",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "description": "Existing interface descriptions that give data shapes and errors (AS-D-4(a)).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "description",
+          "digest"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "digest": {
+            "$ref": "#/$defs/digest"
+          }
+        }
+      }
+    },
+    "observationPoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "effects": {
+      "type": "array",
+      "description": "The effects the capability may cause, and where each can be observed (AS-D-10, AS-GR-1(b)).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "observationPoint",
+          "irreversible"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/identifier"
+          },
+          "observationPoint": {
+            "$ref": "#/$defs/identifier"
+          },
+          "irreversible": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "clauses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "level",
+          "text",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "level": {
+            "enum": [
+              "MUST",
+              "SHOULD",
+              "MAY"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observable": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What must be observable (AS-U-1(b))."
+          },
+          "observationPoints": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/identifier"
+            }
+          },
+          "source": {
+            "description": "Where the requirement comes from (AS-U-1(b)), or the clause of another specification it is taken from (AS-U-1(e)).",
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "stated"
+                ],
+                "properties": {
+                  "stated": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "takenFrom"
+                ],
+                "properties": {
+                  "takenFrom": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "specification",
+                      "clause"
+                    ],
+                    "properties": {
+                      "specification": {
+                        "$ref": "#/$defs/reference"
+                      },
+                      "clause": {
+                        "$ref": "#/$defs/identifier"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "unobservable": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "reason"
+            ],
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "description": "A clause that cannot be observed at any observation point the specification names, with the reason. It has no verdict and needs no method (AS-U-3(a))."
+          },
+          "universal": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "conditions",
+              "exhaustive"
+            ],
+            "properties": {
+              "conditions": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "exhaustive": {
+                "type": "boolean"
+              }
+            },
+            "description": "For a clause stated as a universal: the finite conditions under which it is checked, and whether they exhaust it (AS-U-3(b))."
+          },
+          "notApplicableTo": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Bindings to which the clause does not apply (AS-U-6(b)).",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "method": {
+            "anyOf": [
+              {
+                "enum": [
+                  "reference-value",
+                  "predicate",
+                  "property",
+                  "reference-model",
+                  "authority",
+                  "statistical-criterion",
+                  "rubric"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$",
+                "description": "A method that a profile defines, written as profile:method (AS-U-11(b))."
+              }
+            ],
+            "description": "Only where the specification itself names how the clause is judged (AS-U-4(a))."
+          }
+        },
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "unobservable"
+            ],
+            "properties": {
+              "observable": false,
+              "observationPoints": false,
+              "method": false,
+              "universal": false
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "observable",
+              "observationPoints"
+            ],
+            "properties": {
+              "unobservable": false
+            }
+          }
+        ]
+      }
+    },
+    "autonomy": {
+      "description": "Present only where the specification lets a run act without asking (AS-GR-1). Where it is absent, no effect is caused without a request (AS-GR-1(c)).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resolutionPoints",
+        "safeStop"
+      ],
+      "properties": {
+        "resolutionPoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "condition",
+              "dependents",
+              "path",
+              "accountableParty",
+              "atEndOfPath"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/identifier"
+              },
+              "condition": {
+                "enum": [
+                  "authority-not-held",
+                  "limit-reached",
+                  "constraints-conflict",
+                  "evidence-missing-stale-or-contradicted",
+                  "input-outside-conditions",
+                  "effect-outcome-unknown",
+                  "other"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dependents": {
+                "type": "array",
+                "uniqueItems": true,
+                "description": "The operations and effects that depend on this point. Empty means every effect of the run (AS-GR-1(b)).",
+                "items": {
+                  "$ref": "#/$defs/identifier"
+                }
+              },
+              "path": {
+                "type": "array",
+                "description": "The ordered steps (AS-GR-5(a)). It may be empty: the request then rests with the accountable party from the start.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "resolver",
+                    "responseTime"
+                  ],
+                  "properties": {
+                    "resolver": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "responseTime": {
+                      "type": "string",
+                      "pattern": "^P(?=.)(\\d+D)?(T(?=.)(\\d+H)?(\\d+M)?(\\d+S)?)?$",
+                      "description": "ISO 8601 duration, days to seconds."
+                    }
+                  }
+                }
+              },
+              "accountableParty": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "kind"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "person",
+                      "organization"
+                    ]
+                  }
+                },
+                "description": "Where the path ends (AS-GR-5(e)). It names who is answerable and requires nobody to act in any run."
+              },
+              "atEndOfPath": {
+                "enum": [
+                  "stays-suspended",
+                  "safe-stop"
+                ],
+                "description": "AS-GR-5(f)."
+              },
+              "renewalLimit": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Renewals allowed at one step (AS-GR-5(c)). Absent means none."
+              },
+              "depthLimit": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "How deep a chain of requests opened by resolvers may go (AS-GR-5(i)). Absent means none."
+              }
+            }
+          },
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "condition": {
+                    "const": "authority-not-held"
+                  }
+                },
+                "required": [
+                  "condition"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "condition": {
+                    "const": "limit-reached"
+                  }
+                },
+                "required": [
+                  "condition"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "condition": {
+                    "const": "constraints-conflict"
+                  }
+                },
+                "required": [
+                  "condition"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "condition": {
+                    "const": "evidence-missing-stale-or-contradicted"
+                  }
+                },
+                "required": [
+                  "condition"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "condition": {
+                    "const": "input-outside-conditions"
+                  }
+                },
+                "required": [
+                  "condition"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "condition": {
+                    "const": "effect-outcome-unknown"
+                  }
+                },
+                "required": [
+                  "condition"
+                ]
+              }
+            }
+          ]
+        },
+        "safeStop": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The state in which a run ends when it cannot continue, with its effects left as stated."
+        },
+        "effectChecks": {
+          "type": "array",
+          "description": "Where the check of AS-GR-14(b) is made for each effect.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "effect",
+              "madeBy"
+            ],
+            "properties": {
+              "effect": {
+                "$ref": "#/$defs/identifier"
+              },
+              "madeBy": {
+                "enum": [
+                  "target",
+                  "run"
+                ]
+              },
+              "gap": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "longest",
+                  "canChange"
+                ],
+                "properties": {
+                  "longest": {
+                    "type": "string",
+                    "pattern": "^P(?=.)(\\d+D)?(T(?=.)(\\d+H)?(\\d+M)?(\\d+S)?)?$",
+                    "description": "ISO 8601 duration, days to seconds."
+                  },
+                  "canChange": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            },
+            "if": {
+              "type": "object",
+              "properties": {
+                "madeBy": {
+                  "const": "run"
+                }
+              },
+              "required": [
+                "madeBy"
+              ]
+            },
+            "then": {
+              "type": "object",
+              "required": [
+                "gap"
+              ]
+            },
+            "else": {
+              "type": "object",
+              "properties": {
+                "gap": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Profile additions, keyed by profile prefix (AS-U-11)."
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(\\([a-z]\\)[0-9]{0,3})?$",
+      "description": "An identifier. The identifier of a clause may end with a lettered item and a numbered part, as in AS-U-9(a)2."
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "digest"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "version": {
+          "$ref": "#/$defs/semver"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    }
+  }
+}

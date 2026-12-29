@@ -1,0 +1,22 @@
+{
+  "format": "ps-as/case/0.1",
+  "id": "EP-C1",
+  "title": "Given importance 3 and urgency 2, nothing overdue and not blocked, the score is 20.",
+  "clauses": [
+    "EP-1"
+  ],
+  "conditions": [
+    "no clamp applies"
+  ],
+  "input": {
+    "importance": 3,
+    "urgency": 2,
+    "overdueDays": 0,
+    "blocked": false
+  },
+  "decidedBy": {
+    "expected": {
+      "score": 20
+    }
+  }
+}

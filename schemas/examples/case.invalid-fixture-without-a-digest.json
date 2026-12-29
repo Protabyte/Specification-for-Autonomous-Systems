@@ -1,0 +1,24 @@
+{
+  "format": "ps-as/case/0.1",
+  "id": "EP-C4",
+  "title": "Given an input in which importance occurs twice, the outcome is invalid-input and there is no score.",
+  "clauses": [
+    "EP-4"
+  ],
+  "conditions": [
+    "a member occurs twice"
+  ],
+  "inputFixture": {
+    "name": "fixtures/a-member-twice.fixture",
+    "mediaType": "application/json"
+  },
+  "decidedBy": {
+    "expected": {
+      "error": "invalid-input"
+    }
+  },
+  "answer": {
+    "basis": "derived-apart",
+    "derivation": "Read from the text of EP-4."
+  }
+}

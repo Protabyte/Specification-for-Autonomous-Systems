@@ -1,0 +1,16 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 13,
+  "at": "2027-01-04T15:09:03Z",
+  "type": "resumed",
+  "cause": "AS-GR-9",
+  "by": {
+    "name": "example-controller",
+    "kind": "automated-system"
+  },
+  "obligation": "ob-0001",
+  "request": "req-0002",
+  "response": "sha256:44885a95e3d9aff54a1b577070017d2114119e275a8729403e3a97b06adaffb4",
+  "checkpoint": "sha256:0e9ee238a95a09a21261f5a80111b90ccd90af8c2d794359e53cf7cb2125184b"
+}

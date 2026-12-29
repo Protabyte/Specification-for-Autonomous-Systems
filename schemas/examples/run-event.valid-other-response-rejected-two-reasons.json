@@ -1,0 +1,19 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 9,
+  "at": "2027-01-04T15:00:00Z",
+  "type": "response-rejected",
+  "cause": "Late, and after another response was accepted. None of the four tests is made, and it moves nothing (AS-GR-7(b)5, AS-GR-8(g))",
+  "by": {
+    "name": "example-controller",
+    "kind": "automated-system"
+  },
+  "obligation": "ob-0001",
+  "request": "req-0001",
+  "response": "sha256:a6fb67b0163a374cbe02a4af6a8e4bf52b6b107a267463970e798b1c27f64f49",
+  "reasons": [
+    "late",
+    "after-acceptance"
+  ]
+}

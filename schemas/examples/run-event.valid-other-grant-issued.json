@@ -1,0 +1,15 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 12,
+  "at": "2027-01-04T15:00:00Z",
+  "type": "grant-issued",
+  "cause": "Issued in answer to a request for authority (AS-GR-6(h))",
+  "by": {
+    "name": "example-governing-authority",
+    "kind": "organization"
+  },
+  "grant": "sha256:d1c95f8f6e98d0a9a1391005b00a52855bf358f0757a1190996209c7dffe0500",
+  "request": "req-0010",
+  "obligation": "ob-0010"
+}

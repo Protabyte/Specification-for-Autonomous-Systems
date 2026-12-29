@@ -1,0 +1,16 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 9,
+  "at": "2027-01-04T15:05:03Z",
+  "type": "request-assigned",
+  "cause": "A renewal within the limit goes to the same step",
+  "by": {
+    "name": "example-controller",
+    "kind": "automated-system"
+  },
+  "obligation": "ob-0001",
+  "request": "req-0002",
+  "step": 1,
+  "resolver": "example-resolver"
+}

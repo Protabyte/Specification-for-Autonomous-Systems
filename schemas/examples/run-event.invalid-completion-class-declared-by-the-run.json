@@ -1,0 +1,15 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 18,
+  "at": "2027-01-04T15:09:34Z",
+  "type": "suspended",
+  "cause": "AS-GR-4. The effect is withheld",
+  "by": {
+    "name": "example-controller",
+    "kind": "automated-system"
+  },
+  "obligation": "ob-0002",
+  "checkpoint": "sha256:2c0d8ec6e73cabf2b112b2415e1eb647c4d004e4e17401b301690f76ea223cf8",
+  "completionClass": "open-in-suspension"
+}

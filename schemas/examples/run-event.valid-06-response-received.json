@@ -1,0 +1,21 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 6,
+  "at": "2027-01-04T15:05:00Z",
+  "type": "response-received",
+  "cause": "Response to req-0001",
+  "by": {
+    "name": "example-resolver",
+    "kind": "automated-system"
+  },
+  "obligation": "ob-0001",
+  "request": "req-0001",
+  "response": "sha256:b0608d5ad8f9d63f71817bd3595973c6456f23fd352e6dde07da0da6962f083f",
+  "resolver": "example-resolver",
+  "responseNames": {
+    "request": "req-0001",
+    "state": "sha256:0e9ee238a95a09a21261f5a80111b90ccd90af8c2d794359e53cf7cb2125184b",
+    "context": "sha256:e3903aa50d37dbcac47d206e5d95d91414a72aa7018a302795129be10ee13559"
+  }
+}

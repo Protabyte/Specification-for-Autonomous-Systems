@@ -1,0 +1,128 @@
+{
+  "format": "ps-as/suite/0.1",
+  "id": "example.fulfilment.suite",
+  "version": "0.1.0",
+  "specification": {
+    "id": "example.fulfilment",
+    "version": "0.1.0",
+    "digest": "sha256:a9ed2614fbd8e14234ec0eb9a190b5d8a01fdc0b522eed72c647256fc26cad60"
+  },
+  "bindings": [
+    "run-record:json"
+  ],
+  "cases": [
+    {
+      "id": "FU-V1",
+      "digest": "sha256:4c075a54eb62e8ed10dbe533a6acdc8da0b1fa9cdc5794c3827e8da0edc94b61"
+    }
+  ],
+  "values": {
+    "comparison": "Exact equality of the judgement of each rule named by the case.",
+    "integers": "literal"
+  },
+  "combining": {
+    "method": "AS-D-6 and AS-D-7"
+  },
+  "strategy": {
+    "scope": {
+      "clauses": [
+        "FU-1",
+        "FU-2"
+      ],
+      "bindings": [
+        "run-record:json"
+      ],
+      "leftOut": [
+        "Whether a resolver's reasoning is good",
+        "Any condition the specification does not list as a resolution point"
+      ]
+    },
+    "referenceEvidence": [
+      {
+        "clauses": [
+          "FU-1",
+          "FU-2"
+        ],
+        "restsOn": "The rules of part 3 of this standard and the resolution points of the specification.",
+        "artifact": {
+          "name": "example.fulfilment",
+          "version": "0.1.0",
+          "digest": "sha256:a9ed2614fbd8e14234ec0eb9a190b5d8a01fdc0b522eed72c647256fc26cad60"
+        }
+      }
+    ],
+    "methods": [
+      {
+        "clauses": [
+          "FU-1",
+          "FU-2"
+        ],
+        "method": "predicate",
+        "source": "A test over the list of events in the run record and the shipping log, written from the rule text.",
+        "author": "The editor of this example",
+        "suits": "Each rule states what the record must show, so it can be decided from the record alone.",
+        "limits": "The record is written by the system that ran. The test does not see what was not recorded.",
+        "derivedFromImplementation": false,
+        "failure": "An effect while an obligation it depends on is open; an effect after the context or a grant lapsed; a resumption with no accepted response."
+      }
+    ],
+    "controls": [
+      {
+        "id": "K-1",
+        "kind": "believed-correct",
+        "description": "The recorded run of case FU-V1 is judged to meet every rule named."
+      },
+      {
+        "id": "K-2",
+        "kind": "planted-fault",
+        "clause": "FU-1",
+        "condition": "constraints C-2 and C-5 conflict",
+        "description": "The same run with the request left out: the run ships without asking.",
+        "chosenBy": "The editor of this example",
+        "chooserWroteCases": true,
+        "fault": {
+          "keptAt": "Not written. This example shows the shape of a suite."
+        }
+      },
+      {
+        "id": "K-3",
+        "kind": "planted-fault",
+        "clause": "FU-1",
+        "condition": "the resolver's grant is withdrawn between acceptance and the effect",
+        "description": "The same run with a shipment after the lapsed check.",
+        "chosenBy": "The editor of this example",
+        "chooserWroteCases": true,
+        "fault": {
+          "keptAt": "Not written. This example shows the shape of a suite."
+        }
+      },
+      {
+        "id": "K-4",
+        "kind": "emptied-check",
+        "description": "A vector whose expected judgements were removed must not pass."
+      },
+      {
+        "id": "K-5",
+        "kind": "does-nothing",
+        "description": "An empty run record must not pass."
+      }
+    ],
+    "notCovered": [
+      {
+        "clause": "FU-1",
+        "conditions": [
+          "Each resolution point other than RP-3",
+          "A change of context between the check and the effect"
+        ]
+      },
+      {
+        "clause": "FU-2",
+        "conditions": [
+          "A retry after an unknown outcome",
+          "A second resumption on the same resolution"
+        ]
+      }
+    ],
+    "unresolved": []
+  }
+}

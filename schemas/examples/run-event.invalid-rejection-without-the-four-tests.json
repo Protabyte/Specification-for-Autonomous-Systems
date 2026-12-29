@@ -1,0 +1,18 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 7,
+  "at": "2027-01-04T15:05:01Z",
+  "type": "response-rejected",
+  "cause": "The response names context that has lapsed. The other three tests were met",
+  "by": {
+    "name": "example-controller",
+    "kind": "automated-system"
+  },
+  "obligation": "ob-0001",
+  "request": "req-0001",
+  "response": "sha256:b0608d5ad8f9d63f71817bd3595973c6456f23fd352e6dde07da0da6962f083f",
+  "reasons": [
+    "stale"
+  ]
+}

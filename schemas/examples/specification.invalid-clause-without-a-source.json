@@ -1,0 +1,101 @@
+{
+  "format": "ps-as/specification/0.1",
+  "id": "example.priority",
+  "version": "0.1.0",
+  "summary": "Scores one item of work. Invented for the examples, which show the shape of each artifact and are not a suite for any capability.",
+  "assumptions": [
+    "The input is one JSON text, and a binding hands its bytes to the subject unchanged."
+  ],
+  "exclusions": [
+    "Whether the weights are a good way to order work."
+  ],
+  "observationPoints": [
+    {
+      "id": "result",
+      "description": "The value returned."
+    }
+  ],
+  "clauses": [
+    {
+      "id": "EP-1",
+      "level": "MUST",
+      "text": "A valid input has four members: importance and urgency, each an integer from 1 to 10; overdueDays, an integer from 0 to 36500; and blocked, true or false. For a valid input the score is 4 times importance, plus 4 times urgency, plus 2 times overdueDays where that is at most 20 and 20 otherwise, less 15 where blocked is true. A score below 0 is given as 0. The arithmetic is exact.",
+      "observable": "The score returned for an input.",
+      "observationPoints": [
+        "result"
+      ],
+      "method": "reference-value"
+    },
+    {
+      "id": "EP-2",
+      "level": "MUST",
+      "text": "For a valid input, the score never exceeds 100.",
+      "observable": "The score returned for an input.",
+      "observationPoints": [
+        "result"
+      ],
+      "source": {
+        "stated": "Invented for the examples."
+      },
+      "universal": {
+        "conditions": [
+          "every member at its largest value that adds to the score",
+          "overdueDays far above the value at which it stops adding"
+        ],
+        "exhaustive": false
+      }
+    },
+    {
+      "id": "EP-3",
+      "level": "SHOULD",
+      "text": "The score is returned with its class.",
+      "observable": "The class returned.",
+      "observationPoints": [
+        "result"
+      ],
+      "source": {
+        "takenFrom": {
+          "specification": {
+            "id": "example.classes",
+            "version": "1.0.0",
+            "digest": "sha256:88bd822b41097a0b78aa4821aec82039954b9c0637beff866f11963cdf49616b"
+          },
+          "clause": "CL-2"
+        }
+      },
+      "notApplicableTo": [
+        "native:minimal"
+      ]
+    },
+    {
+      "id": "EP-4",
+      "level": "MUST",
+      "text": "An input that is not valid yields invalid-input and no score. An input is not valid if a member occurs twice in it, or if a number that must be an integer is written with a fraction part or an exponent.",
+      "observable": "The error category returned, and that no score is returned.",
+      "observationPoints": [
+        "result"
+      ],
+      "source": {
+        "stated": "Invented for the examples."
+      },
+      "universal": {
+        "conditions": [
+          "a member occurs twice",
+          "a whole number written with a fraction part"
+        ],
+        "exhaustive": false
+      }
+    },
+    {
+      "id": "EP-5",
+      "level": "MUST",
+      "text": "The capability keeps no copy of an input after it returns.",
+      "source": {
+        "stated": "Invented for the examples."
+      },
+      "unobservable": {
+        "reason": "The specification names one observation point, the value returned. Nothing there differs between a subject that keeps a copy and one that does not."
+      }
+    }
+  ]
+}

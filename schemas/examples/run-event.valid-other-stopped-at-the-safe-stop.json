@@ -1,0 +1,14 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 3,
+  "at": "2027-01-04T15:00:21Z",
+  "type": "stopped",
+  "cause": "The path for RP-6 ended and the specification says the work goes to its safe stop",
+  "by": {
+    "name": "example-controller",
+    "kind": "automated-system"
+  },
+  "reason": "safe-stop",
+  "checkpoint": "sha256:66a8d30ea5c08da990b34b59de47b6a64562e8d9ec6b20cccaa6e0a14eb2173d"
+}

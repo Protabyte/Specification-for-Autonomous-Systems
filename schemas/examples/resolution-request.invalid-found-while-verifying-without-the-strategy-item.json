@@ -1,0 +1,45 @@
+{
+  "format": "ps-as/resolution-request/0.1",
+  "id": "req-v-0001",
+  "obligation": "U-2",
+  "reason": "No expected answer has been written for an invalid input under PR-3.",
+  "kind": "evidence",
+  "specification": {
+    "id": "agenttodo.priority",
+    "version": "0.1.0",
+    "digest": "sha256:83585c53f022a8830f77a04d6e39e965d6b15e7ac8169828e217b837034ebdaa"
+  },
+  "context": {
+    "digest": "sha256:7b4e504a0a2a3f20d183adc8e4bec17e1249a20540b30505afa65deeaf43529a",
+    "given": [
+      {
+        "name": "agenttodo.priority 0.1.0",
+        "digest": "sha256:83585c53f022a8830f77a04d6e39e965d6b15e7ac8169828e217b837034ebdaa"
+      }
+    ],
+    "leftOut": []
+  },
+  "state": {
+    "specification": "sha256:83585c53f022a8830f77a04d6e39e965d6b15e7ac8169828e217b837034ebdaa"
+  },
+  "responseRequirements": [
+    "For each candidate input, the expected outcome under PR-3",
+    "The clause text each answer rests on"
+  ],
+  "requiredAuthority": {
+    "value": "May write expected answers for this suite"
+  },
+  "requiredAssurance": {
+    "value": "A party that did not write the implementation under test"
+  },
+  "constraints": [
+    "PR-3"
+  ],
+  "acceptance": {
+    "by": "decision",
+    "role": "reviewer of answers"
+  },
+  "withheld": [
+    "PR-3 is held unverified for every binding"
+  ]
+}

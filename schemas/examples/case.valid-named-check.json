@@ -1,0 +1,28 @@
+{
+  "format": "ps-as/case/0.1",
+  "id": "EP-C2",
+  "title": "Given every member at its largest value that adds to the score, the score is at most 100.",
+  "clauses": [
+    "EP-2"
+  ],
+  "conditions": [
+    "every member at its largest value that adds to the score"
+  ],
+  "input": {
+    "importance": 10,
+    "urgency": 10,
+    "overdueDays": 10,
+    "blocked": false
+  },
+  "decidedBy": {
+    "check": {
+      "id": "chk-at-most-100",
+      "digest": "sha256:5770c4af0305927ed89121c30e51b87a79e5345733f25aaf60604830fe679d80"
+    }
+  },
+  "answer": {
+    "basis": "derived-apart",
+    "derivation": "The check is the text of EP-2: the score returned is an integer and is at most 100. It needs no expected score."
+  },
+  "timeLimit": "PT10S"
+}

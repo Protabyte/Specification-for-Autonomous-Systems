@@ -1,0 +1,15 @@
+{
+  "format": "ps-as/run-event/0.1",
+  "run": "run-0001",
+  "seq": 2,
+  "at": "2027-01-04T15:00:01Z",
+  "type": "request-recorded",
+  "cause": "AS-GR-2",
+  "by": {
+    "name": "example-controller",
+    "kind": "automated-system"
+  },
+  "obligation": "ob-0001",
+  "request": "req-0001",
+  "requestDigest": "sha256:fcc1cd614f948f6d4f8c10ceb90d33f461ed31a819e78c513d3fa1eb8100c926"
+}

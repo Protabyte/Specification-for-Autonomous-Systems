@@ -1,0 +1,238 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "an implementation of example.priority, invented",
+      "digest": {
+        "sha256": "99e9a6b329d98944bf1b9679e0561a4ea98a3c3033127305c381a392e514b981"
+      }
+    }
+  ],
+  "predicateType": "urn:protabyte:specification:release:0.1:result",
+  "predicate": {
+    "specification": {
+      "id": "example.priority",
+      "version": "0.1.0",
+      "digest": "sha256:8ce32c739ab0b8751a1a02dac09be3409c22fd4b98ffd08e9f681dc334ab90db"
+    },
+    "suite": {
+      "id": "example.priority.suite",
+      "version": "0.1.0",
+      "digest": "sha256:a1fc4944d63b4d39ab8cac18569d8b3198c908892661ee83b0d8b0ab08522221"
+    },
+    "tool": {
+      "name": "example-judge",
+      "version": "0.0.0",
+      "digest": "sha256:7ccffed95096631bf269c3844889e1f241b28aedc8116769b02dae5ed706ce29"
+    },
+    "issuer": {
+      "name": "example-issuer",
+      "kind": "organization"
+    },
+    "execution": {
+      "id": "exec-0002",
+      "began": "2027-01-05T09:00:00Z"
+    },
+    "binding": {
+      "name": "native:python",
+      "interface": {
+        "id": "priority-interface",
+        "digest": "sha256:7b9ef70db499cf408fa417384e68e9bd7274d0fb98fc583089a28503049f1e7d"
+      },
+      "adapter": {
+        "name": "example-adapter",
+        "version": "0.0.0",
+        "digest": "sha256:b90a3a1d691592ea118cfe1dd55397683d47524c023e84dadd13cf1cf4b445d6"
+      }
+    },
+    "subjectCovers": "The source files of the implementation.",
+    "conditions": [
+      "Invented to show the shape of a result after an execution. No execution took place. This record is evidence of nothing."
+    ],
+    "limitations": [
+      "EP-2 is stated for every valid input and was checked for one listed condition only (AS-U-3(b)).",
+      "One answer for EP-1 was copied from an implementation. It was reviewed, and it is reported as copied.",
+      "EP-4 was run and is unverified: its answers have no review, so a mismatch would be recorded as a difference and not as a fail.",
+      "EP-5 cannot be observed and has no verdict.",
+      "K-5 is a supplemental control of the suite and was missed. That is reported and blocks nothing (AS-U-12(b)4)."
+    ],
+    "separation": {
+      "authorship": {
+        "state": "not separated"
+      },
+      "context": {
+        "state": "not declared"
+      },
+      "modelFamily": {
+        "state": "not declared"
+      },
+      "organization": {
+        "state": "not separated"
+      }
+    },
+    "combined": {
+      "method": "AS-D-6 and AS-D-7",
+      "verdict": "fail",
+      "counts": {
+        "pass": 2,
+        "fail": 1,
+        "inconclusive": 0,
+        "unverified": 1,
+        "notApplicable": 0
+      }
+    },
+    "unobservable": [
+      {
+        "clause": "EP-5",
+        "reason": "Nothing at the one observation point shows what the subject keeps."
+      }
+    ],
+    "controls": [
+      {
+        "control": "K-1",
+        "outcome": "caught"
+      },
+      {
+        "control": "K-2",
+        "outcome": "caught"
+      },
+      {
+        "control": "K-3",
+        "outcome": "caught"
+      },
+      {
+        "control": "K-4",
+        "outcome": "caught"
+      },
+      {
+        "control": "K-5",
+        "outcome": "missed"
+      }
+    ],
+    "clauses": [
+      {
+        "clause": "EP-1",
+        "verdict": "pass",
+        "coverage": [
+          {
+            "condition": "no clamp applies",
+            "state": "independent-answer",
+            "method": "reference-value"
+          },
+          {
+            "condition": "the score would fall below 0",
+            "state": "copied-answer",
+            "method": "reference-value"
+          },
+          {
+            "condition": "overdueDays above the value at which it stops adding",
+            "state": "not-judged"
+          }
+        ],
+        "answers": {
+          "derivedApart": 1,
+          "copied": 1,
+          "copiedFrom": [
+            "example reference implementation, revision r41"
+          ]
+        },
+        "cases": [
+          {
+            "case": "EP-C1",
+            "verdict": "pass"
+          },
+          {
+            "case": "EP-C3",
+            "verdict": "pass",
+            "note": "The answer was copied from an implementation and reviewed as the right answer for EP-1 (AS-U-4(c))."
+          }
+        ]
+      },
+      {
+        "clause": "EP-2",
+        "verdict": "pass",
+        "coverage": [
+          {
+            "condition": "every member at its largest value that adds to the score",
+            "state": "independent-answer",
+            "method": "predicate"
+          },
+          {
+            "condition": "overdueDays far above the value at which it stops adding",
+            "state": "not-covered"
+          }
+        ],
+        "answers": {
+          "derivedApart": 1,
+          "copied": 0
+        },
+        "cases": [
+          {
+            "case": "EP-C2",
+            "verdict": "pass"
+          }
+        ]
+      },
+      {
+        "clause": "EP-3",
+        "verdict": "fail",
+        "coverage": [
+          {
+            "condition": "the class returned",
+            "state": "independent-answer",
+            "method": "reference-value"
+          }
+        ],
+        "answers": {
+          "derivedApart": 1,
+          "copied": 0
+        },
+        "note": "A SHOULD clause. Its fail still makes the combined result fail (AS-U-7(b), AS-D-6(a))."
+      },
+      {
+        "clause": "EP-4",
+        "verdict": "unverified",
+        "coverage": [
+          {
+            "condition": "a member occurs twice",
+            "state": "not-judged"
+          },
+          {
+            "condition": "a whole number written with a fraction part",
+            "state": "not-judged"
+          }
+        ],
+        "answers": {
+          "derivedApart": 0,
+          "copied": 0
+        },
+        "reasons": [
+          "not-reviewed"
+        ],
+        "cases": [
+          {
+            "case": "EP-C4",
+            "verdict": "unverified",
+            "reasons": [
+              "not-reviewed"
+            ]
+          },
+          {
+            "case": "EP-C5",
+            "verdict": "unverified",
+            "reasons": [
+              "not-reviewed"
+            ]
+          }
+        ]
+      }
+    ],
+    "differences": [
+      {
+        "case": "EP-C4",
+        "where": "/failure",
+        "observation": "sha256:b7d87121ae411e8422dd8d295e9660aad49df6297c359b004a09a97332efb5e3"
+      }
+    ]
+  }
+}

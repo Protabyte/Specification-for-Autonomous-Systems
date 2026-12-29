@@ -1,0 +1,25 @@
+{
+  "format": "ps-as/case/0.1",
+  "id": "EP-C5",
+  "title": "Given an input in which importance is written 3.0, the outcome is invalid-input and there is no score.",
+  "clauses": [
+    "EP-4"
+  ],
+  "conditions": [
+    "a whole number written with a fraction part"
+  ],
+  "inputFixture": {
+    "name": "fixtures/a-whole-number-with-a-fraction.fixture",
+    "digest": "sha256:8aacb3bbad36135f5719f4e6f2a7fa987145344ae946157cb1b838727577fa5d",
+    "mediaType": "application/json"
+  },
+  "decidedBy": {
+    "expected": {
+      "error": "invalid-input"
+    }
+  },
+  "answer": {
+    "basis": "derived-apart",
+    "derivation": "Read from the text of EP-4."
+  }
+}
